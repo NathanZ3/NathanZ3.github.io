@@ -1,0 +1,188 @@
+# Inventaire du contenu — ancien site → nouveau site
+
+Ce document trace **chaque information de l'ancien portfolio** et indique où elle vit dans le nouveau.
+Règle suivie : le nouveau site est un **sur-ensemble** de l'ancien. Rien n'a été supprimé sans être listé ici, avec la raison.
+
+- Ancien site conservé tel quel dans [`_legacy/`](./_legacy) (instantané : commit `9160d06`, déplacement : commit `510fc76`).
+- Tout le texte du nouveau site vit dans deux fichiers : [`src/data/content.ts`](./src/data/content.ts) et [`src/data/projects.ts`](./src/data/projects.ts).
+- Statuts : **Repris** (identique) · **Reformulé** (même information, rédaction plus nette) · **Remplacé** (fonction équivalente, autre forme) · **Non affiché** (volontairement, avec la raison).
+
+---
+
+## 1. Métadonnées et identité — `_legacy/index.html` (`<head>`)
+
+| Info trouvée (fichier source) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Titre « Trichet Nathan \| Portfolio professionel » (`index.html`) | `index.html` → `<title>Nathan Trichet — Gestionnaire IML · Portfolio</title>` + `DEFAULT_TITLE` dans `src/lib/hooks.ts` | Reformulé (faute « professionel » corrigée) |
+| Meta description (`index.html`) | `index.html` (`description`, `og:description`, `twitter:description`) + `DEFAULT_DESCRIPTION` | Reformulé |
+| Meta keywords « portfolio, Nathan Trichet, BTS SIO, SLAM, gestionnaire IML, CPAM de la Somme, cybersécurité, Amiens, Claude Code, IA » | `index.html` → `<meta name="keywords">` | Repris |
+| Meta author « Trichet Nathan » | `index.html` → `<meta name="author" content="Nathan Trichet">` | Repris |
+| Favicon `favicon.ico` (référencé mais **absent** du dossier) | `public/favicon.svg` (nouveau) + `public/apple-touch-icon.png` | Remplacé (fichier manquant à l'origine) |
+| Polices Google Fonts « Exo 2 » + « Roboto Mono » | Archivo, Bodoni Moda, Martian Mono auto-hébergées (`public/fonts/`) | Remplacé (nouvelle direction artistique, pas d'appel à Google) |
+| — (absent) | Open Graph, Twitter Card, `og-image.jpg`, JSON-LD `Person`, `canonical`, `robots.txt` | Ajouté |
+
+## 2. Navigation et interface
+
+| Info trouvée (fichier source) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Loader « Trichet Nathan » (`index.html`) | Préchargeur à compteur `index.html` (#preloader, libellé « Nathan Trichet ») + `src/components/Preloader.tsx` | Remplacé |
+| Menu : Accueil, Profil, Expérience, Projets, Compétences, Certifications, Débouchés, Vision, Veille, CV (`index.html`) | Menu plein écran `src/components/Menu.tsx` : Projets, À propos, Parcours, Compétences, Certifications, Veille, Contact + liens CV, GitHub, LinkedIn, e-mail. « Débouchés » et « Vision » restent sur l'accueil (sections 08 et « Ma vision »), « Accueil » = logo de l'en-tête | Reformulé |
+| Bouton thème clair/sombre ☀️ / 🌙 (`index.html`, `js/script.js`) | — | Non affiché : la nouvelle DA alterne déjà sections encre et papier ; un second thème doublerait les contrastes à garantir |
+| Menu burger mobile (`index.html`) | Bouton « Menu / Fermer » de `src/components/Header.tsx` (aria-expanded, focus piégé, Échap) | Remplacé |
+| Bouton « retour en haut » (`index.html`) | Bouton « Retour en haut » du pied de page (`src/sections/Contact.tsx`) | Remplacé |
+| Fond Three.js + GSAP 3.11 via CDN, `js/smooth-scroll.js` | Champ de pixels WebGL (OGL) du hero, GSAP 3.15 + Lenis empaquetés (aucun CDN) | Remplacé |
+
+## 3. Hero — `_legacy/index.html`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Titre « Portfolio » | `hero.title` → « (Portfolio) » à côté du nom | Repris |
+| « Trichet Nathan » | `site.firstName` / `site.lastName` → titre XXL « Nathan / Trichet » | Repris (ordre prénom-nom) |
+| « Diplômé BTS SIO option SLAM \| Passionné par les nouvelles technologies et la cybersécurité » | `hero.tagline` | Reformulé (une phrase) |
+| Statut « Gestionnaire IML · Service informatique de la CPAM de la Somme » | `hero.status` (avec point orange animé) | Repris |
+| CTA « Entrez dans mon univers » | `hero.cta` (bouton rond magnétique → projets) | Repris |
+
+## 4. Profil / À propos — `_legacy/index.html` (section « Mon profil »)
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Citation « Diplômé d'un BTS SIO, je travaille depuis septembre 2025… cybersécurité et en intelligence artificielle. » | `manifesto` (section 01 « Manifeste », mots qui s'allument au scroll) | Repris (ponctuation) |
+| 5 paragraphes (intérêt précoce / Bac pro → BTS SIO 2025 Lycée Edouard Gand ; métier actuel ; langages C#, Python, HTML, CSS, JavaScript, PHP ; cybersécurité & pentesting ; objectif) | `about.paragraphs[0..4]` | Reformulé (même contenu, phrases resserrées) |
+| Valeurs Curiosité 🔍 / Adaptabilité 🛠️ / Rigueur 🔒 + textes | `about.values` (« Mes valeurs », numérotées 01-03) | Repris (émojis remplacés par la numérotation) |
+| Intérêts en cybersécurité : Pentesting, Sécurité Web, Analyse de vulnérabilités, Ethical Hacking | `skillTags.cyber` (section Compétences) | Repris |
+| Compétences clés : Cybersécurité, Cisco Packet Tracer, HTML, CSS, PHP, SQL, C#, Python, IA / Claude Code | `skillTags.key` (section Compétences) + bandeau `marquee` | Repris |
+| En bref : 💼 Gestionnaire IML · CPAM de la Somme ; 🎓 BTS SIO SLAM (2025) ; 📍 Amiens, France ; 🗣️ Français (natif) · Anglais (B1) ; 🎮 Jeux vidéo · 🔐 Cybersécurité · 🎵 Musique | `about.facts` (Poste, Diplôme, Basé à, Langues, Hors écran) | Repris (libellés texte à la place des émojis) |
+| Photo `images/profile.jpg` | — | Non repris : c'est un **avatar générique gris** (placeholder), pas une photo. Remplacé par la vraie photo extraite du CV PDF, recadrée en buste → `assets/originals/portrait/nathan-source.jpg` → `public/images/portrait/` (version tramée + couleur) |
+
+## 5. Ma vision — `_legacy/index.html`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Technologie / Innovation / Impact + textes | `vision` (bloc « Ma vision » de la section À propos) | Repris |
+
+## 6. Parcours — `_legacy/index.html` (« Mon parcours ») + CV PDF
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| 🎓 Bac pro Systèmes Numériques, sept. 2020 – juin 2023, Lycée professionnel Saint Charles (Chauny), option RISC, mention assez bien | `journey[8]` | Repris |
+| 🔧 Stage montage & réparation PC, janv. – fév. 2022, Discount Micro 02 (Soissons) | `journey[7]` (+ « 4 semaines », précisé dans le CV PDF) | Repris + complété |
+| 🛒 Stage création de site web, mars – avr. 2023, 3AMC (Crécy-au-Mont), WordPress | `journey[6]` | Repris |
+| 🖥️ BTS SIO option SLAM · Diplômé, sept. 2023 – juin 2025, Lycée Edouard Gand (Amiens) | `journey[5]` (+ développement du sigle SLAM) | Repris |
+| Stage courant basse tension, oct. – nov. 2023, EPSMD de Prémontré, PTI | `journey[4]` | Repris |
+| 🔗 Projet SIO Connect, 2024 | `journey[3]` (+ page `/projets/sio-connect`) | Repris |
+| 🌐 Stage sites web Harmonie, mai – juin 2024, Harmonie Beauté & gîtes Harmonie (Amiens) | `journey[2]` | Repris |
+| 🏥 Gestionnaire IML, sept. 2025 – aujourd'hui, CPAM de la Somme (Amiens) | `journey[1]` (badge « En poste ») | Repris |
+| 🤖 Formation IA · Claude Academy, sept. 2026 | `journey[0]` | Repris |
+| Brevet des collèges 2015, Collège Léon Droussent (Coucy-le-Château) — **présent uniquement dans le CV PDF** | `journey[9]` | Ajouté depuis le PDF |
+
+L'ordre est désormais antéchronologique (le plus récent en haut).
+
+## 7. Projets — `_legacy/index.html` (cartes) + `projet1.html`, `projet2.html`, `projet3.html`
+
+Toutes les données projets sont dans `src/data/projects.ts` (une entrée par projet → carte d'accueil + page `/projets/<slug>`).
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| **SIO Connect** (`projet1.html`) : titre, 2024, « Développement Web » | `projects[0]` : `title`, `year`, `category` | Repris |
+| Description (connexion anciens/nouveaux élèves du lycée Edouard Gand, stages, échanges) | `projects[0].description` | Reformulé (fautes corrigées) |
+| Rôle : binôme, interface, fonctionnalités & animations JS, compatibilité navigateurs, page administrateur | `projects[0].team` + `role` + section « Mon rôle » | Repris |
+| Fonctionnalités (5) : authentification, tableau de bord admin, données temps réel, responsive, notifications mail | `projects[0].features` | Repris |
+| Technologies : HTML, CSS, JavaScript, PHP, MySQL | `projects[0].stack` | Repris |
+| Lien « Code source » → `github.com/NathanZ3/SIO-CONNECT/.../Projet_AnciensEleves.zip` | `projects[0].links.source` | Repris |
+| Lien « Voir le site » → `#` (aucune démo) | `links.live: null` → « Démo en ligne : non disponible » | Placeholder explicite (voir README) |
+| Carte d'accueil : « SIO Connect est un site qui permet au ancien élèves… » | `projects[0].summary` | Reformulé (fautes corrigées) |
+| **France Mobilier** (`projet2.html`) : 2025, « Projet Académique », cahier des charges MVC, recherche par catégorie | `projects[1]` (`context`, `description`) | Repris |
+| « Mon approche » (base de données fournie, MVC, menu déroulant dynamique, progrès PHP/SQL) | section « Mon approche » | Repris |
+| Fonctionnalité : recherche de meubles par catégorie | `projects[1].features` | Repris |
+| Technologies : HTML/PHP, SQL, MVC | `projects[1].stack` | Repris |
+| Lien source → profil GitHub ; démo → `#` | `links.source` (profil GitHub) ; `links.live: null` | Repris / placeholder |
+| Carte d'accueil : « Devoir sur un Site web MVC pour une entreprise de mobilier. » | `projects[1].summary` | Reformulé |
+| **SIO Shop** (`projet3.html`) : 2025, « Développement WinForm C# », titre de page « E-Commerce Flux » | `projects[2]` (`category: 'Application WinForms C#'`) | Repris (le titre « E-Commerce Flux » était un reste de gabarit, non repris) |
+| Description (concession automobile fictive, remplace Excel, BDD clients/produits/employés/ventes) | `projects[2].description` | Repris |
+| Fonctionnalités (6) : recherche par nom, création de clients, authentification admin, modification clients, historique d'achat, véhicules en stock | `projects[2].features` | Repris |
+| Conclusion (2 paragraphes) | section « Conclusion » | Repris |
+| Technologies : C#, Windows Forms, SQL | `projects[2].stack` | Repris |
+| Carte d'accueil : « Une boutique en ligne minimaliste avec gestion de panier, développée en HTML, CSS et JavaScript » | — | **Corrigé** : contredit la page détaillée (application WinForms C#). La page détaillée fait foi → `summary` réécrit à partir d'elle |
+| Images : 3 couvertures + 9 captures (voir § 13) | `cover` + `gallery` de chaque projet, textes alternatifs réécrits d'après le contenu réel des captures | Repris |
+| Navigation précédent / suivant entre projets | Bloc « Projet suivant » (boucle) + « Tous les projets » | Remplacé |
+| Pied de page des pages projets : liens `github.com/ton-username`, `ton-email@example.com` | — | Non repris : liens de gabarit jamais remplis ; le pied de page global contient les vrais liens |
+| Signature « Conçu avec passion et créativité » | `footer.signature` | Repris |
+
+## 8. Compétences — `_legacy/index.html` (« Mes compétences »)
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| HTML/PHP, CSS, JavaScript, C#, SQL, Python, Cybersécurité, Réseaux · Cisco Packet Tracer, IA · Claude Code (9 cartes + descriptions) | `skills` (section 05, liste typographique numérotée) | Reformulé (descriptions raccourcies, informations conservées). C# : « applications console » + « WinForms » (attesté par le projet SIO Shop) |
+
+## 9. Certifications — `_legacy/index.html` + `_legacy/certifications.html` (doublon)
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Certification Pix (2025) + description | `certifications[3]` | Repris |
+| Atelier RGPD – CNIL (2023-2024) + description | `certifications[4]` | Repris |
+| Claude Academy : Claude 101 — Anthropic, sept. 2026 — lien `academy.claude.com/verify/efe24dcc…` | `certifications[0]` (bouton « Voir le diplôme ») | Repris |
+| Claude Academy : Claude Code 101 — lien `…/9777e8cc…` | `certifications[1]` | Repris |
+| Claude Academy : AI capabilities and limitations — lien `…/59e7913c…` | `certifications[2]` | Repris |
+| Page séparée `certifications.html` | — | Fusionnée dans la section 06 (contenu identique) |
+
+## 10. Débouchés — `_legacy/index.html`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| « Débouchés après le BTS SIO » + « Les opportunités professionnelles qui s'offrent après le diplôme » | `afterBts.title` / `subtitle` (section 08 « Débouchés ») | Reformulé |
+| Poursuite d'études (4), Débouchés pro SLAM (5), Débouchés pro SISR (5), Secteurs d'activité (5) | `afterBts.groups` | Repris |
+| Conclusion « Le BTS SIO offre de nombreuses perspectives… » | `afterBts.conclusion` | Repris |
+| Lien « En savoir plus » (Onisep, option SISR) | `afterBts.link` | Repris (même URL) |
+
+## 11. Veille technologique — `_legacy/veille.html`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Titre « Le Cloud », image `images/veille/cloud-computing.jpg` | `veille.title`, `veille.image` → page `/veille` + accroche section 07 de l'accueil | Repris |
+| 7 parties : définition, avantages (3), inconvénients (2), types de cloud (3), types de services IaaS/PaaS/SaaS, fournisseurs par type, conclusion (Greenpeace 2010, Stallman, Ellison) | `veille.sections` | Repris (mise en forme en définitions) |
+| Mots-clés (8) | `veille.keywords` | Repris |
+| Acteurs majeurs (6) | `veille.players` | Repris |
+| Sources (7 articles : Le Monde Informatique ×5, IT for Business ×2) | `veille.sources` | Repris (mêmes URL) |
+| Date de rédaction : paragraphe **vide** | `veille.date: null` → « À préciser » | Placeholder explicite (voir README) |
+
+## 12. CV — `_legacy/cv.html` + `_legacy/documents/cv-trichet-nathan.pdf`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Visionneuse PDF (iframe) + bouton de téléchargement (`cv.html`) | Liens « Télécharger (PDF) » et « Ouvrir le CV » (pied de page) + « CV (PDF) » (menu) | Remplacé (le PDF s'ouvre dans la visionneuse native du navigateur) |
+| Fichier PDF | `public/documents/nathan-trichet-cv.pdf` (copie identique, renommée) | Repris |
+| Contenu du PDF : e-mail, formations, Bac pro mention AB, compétences, stages, Anglais B1, centres d'intérêt | Déjà présents sur le site (sections ci-dessus) ; le Brevet 2015 et la durée du stage Discount Micro ont été ajoutés depuis le PDF | Repris |
+| Photo du PDF | Portrait de la section À propos (recadrage buste uniquement) | Repris |
+| Téléphone et adresse postale (PDF) | — | **Non affiché** dans les pages : données personnelles, inutiles pour un portfolio public (le contact passe par l'e-mail déjà public). Elles restent dans le PDF tant qu'il n'est pas remplacé |
+| « Actuellement à la recherche d'un stage afin de valider mon année de BTS » (PDF, 2024) | — | **Non affiché** : obsolète (BTS obtenu, en poste). Le PDF lui-même est à remplacer (voir README) |
+| Certification PIX « 2023 » (PDF) | Certification Pix « 2025 » (site) | Conflit : l'ancien site (plus récent) fait foi → à vérifier (README) |
+
+## 13. Contact et pied de page — `_legacy/index.html`
+
+| Info trouvée | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Formulaire « Contactez-moi » (nom, e-mail, message, « Envoyer ») — envoi **simulé** (« Message envoyé dans le cosmos ! », rien n'était transmis) | Pied de page « Parlons-en. » : lien `mailto:` + bouton « Copier l'adresse » | Remplacé (le formulaire factice laissait croire qu'un message était envoyé) |
+| E-mail `nathan.trichet33@gmail.com` | `site.email` | Repris |
+| GitHub `github.com/NathanZ3/` | `site.socials[0]` | Repris |
+| LinkedIn `linkedin.com/in/nathan-trichet-413b282bb/` | `site.socials[1]` | Repris |
+| « © 2026 Trichet Nathan \| Conçu avec passion » | « © {année} Nathan Trichet » + `footer.signature` | Repris |
+| — | Heure locale d'Amiens, localisation, liens CV | Ajouté |
+
+## 14. Fichiers repris (vérifiés par empreinte MD5)
+
+Les anciens « .jpg » des projets étaient en réalité des PNG, et l'image de veille un AVIF : ils ont été renommés avec la bonne extension.
+Le script `npm run images` en génère des versions AVIF + WebP responsives (480 / 960 / 1600 px) dans `public/images/`.
+
+| Fichier source | Nouvel emplacement (original) | Versions publiées |
+| --- | --- | --- |
+| `_legacy/images/projets/project1.jpg` | `assets/originals/projects/sio-connect/cover.png` | `public/images/projects/sio-connect/cover-*.{avif,webp}` |
+| `_legacy/images/projets/projet1-1.jpg` … `projet1-3.jpg` | `assets/originals/projects/sio-connect/01.png` … `03.png` | `public/images/projects/sio-connect/0X-*` |
+| `_legacy/images/projets/project2.jpg` | `assets/originals/projects/france-mobilier/cover.png` | `public/images/projects/france-mobilier/cover-*` |
+| `_legacy/images/projets/projet2-1.jpg` … `projet2-3.jpg` | `assets/originals/projects/france-mobilier/01.png` … `03.png` | `public/images/projects/france-mobilier/0X-*` |
+| `_legacy/images/projets/project3.jpg` | `assets/originals/projects/sio-shop/cover.png` | `public/images/projects/sio-shop/cover-*` |
+| `_legacy/images/projets/projet3-1.jpg` … `projet3-3.jpg` | `assets/originals/projects/sio-shop/01.png` … `03.png` | `public/images/projects/sio-shop/0X-*` |
+| `_legacy/images/veille/cloud-computing.jpg` (AVIF) | `assets/originals/veille/cloud-computing.avif` | `public/images/veille/cloud-computing-*` |
+| Photo extraite de `_legacy/documents/cv-trichet-nathan.pdf` | `assets/originals/portrait/nathan-source.jpg` | `public/images/portrait/nathan-440.*` + `nathan-dither.png` |
+| `_legacy/documents/cv-trichet-nathan.pdf` | `public/documents/nathan-trichet-cv.pdf` | — |
+| `_legacy/images/profile.jpg` (avatar générique) | — | Non repris (placeholder sans contenu) |
+| `_legacy/css/*.css`, `_legacy/js/*.js` | — | Code remplacé par l'application React (`src/`) ; conservés dans `_legacy/` |
