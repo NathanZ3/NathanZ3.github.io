@@ -53,16 +53,20 @@ export function Hero() {
           aria-label={`${site.fullName} — ${hero.title}`}
           className="t-display t-hero mt-auto pt-[6svh]"
         >
-          <span data-hero-line="1" className="flex items-start justify-between gap-6">
-            <span data-intro-chars>{site.firstName}</span>
+          {/* Noms insécables (SplitText découpe en lettres) ; « (Portfolio) » passe dessous, à droite,
+              quand il ne tient pas à côté du prénom (tablettes, fenêtres étroites). */}
+          <span data-hero-line="1" className="flex flex-wrap items-start justify-between gap-x-6">
+            <span data-intro-chars className="whitespace-nowrap">
+              {site.firstName}
+            </span>
             <span
-              className="serif mt-[0.12em] hidden text-[0.2em] leading-none text-accent sm:block"
+              className="serif ml-auto mt-[0.12em] hidden text-[0.2em] leading-none text-accent sm:block"
               data-intro-fade
             >
               ({hero.title})
             </span>
           </span>
-          <span data-hero-line="2" className="block text-right">
+          <span data-hero-line="2" className="block whitespace-nowrap text-right">
             <span data-intro-chars>{site.lastName}</span>
           </span>
         </h1>
