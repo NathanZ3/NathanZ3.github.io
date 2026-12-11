@@ -3,6 +3,8 @@
 Portfolio de Nathan Trichet, gestionnaire IML au service informatique de la CPAM de la Somme, diplômé d'un BTS SIO option SLAM.
 Refonte complète de l'ancien site statique (conservé dans [`_legacy/`](./_legacy)). La traçabilité de chaque contenu repris est dans [`CONTENT-INVENTORY.md`](./CONTENT-INVENTORY.md).
 
+**En ligne : [nathanz3.github.io](https://nathanz3.github.io/)** (GitHub Pages, redéployé automatiquement à chaque push sur `main`).
+
 ## Direction artistique — « Haute résolution »
 
 Un portfolio éditorial qui part d'une idée simple : **l'informatique, c'est de la résolution**. Tout le site joue sur le passage de la basse à la haute définition.
@@ -40,7 +42,7 @@ npm run preview    # sert dist/ → http://localhost:4173
 | Script | Effet |
 | --- | --- |
 | `npm run dev` | Serveur de développement avec rechargement à chaud |
-| `npm run build` | `tsc` (types) → `vite build` → `scripts/postbuild.mjs` (404.html + .nojekyll) |
+| `npm run build` | `tsc` (types) → `vite build` → `scripts/postbuild.mjs` (routes statiques, 404.html, .nojekyll, sitemap.xml) |
 | `npm run preview` | Prévisualise le build de production |
 | `npm run typecheck` | Vérification TypeScript seule |
 | `npm run images` | Régénère les images optimisées depuis `assets/originals/` (ajoute `-- --force` pour tout refaire) |
@@ -50,10 +52,10 @@ npm run preview    # sert dist/ → http://localhost:4173
 ```
 ├── _legacy/                 ancien site, archivé tel quel (non servi)
 ├── assets/originals/        images sources en pleine qualité (non publiées)
-├── public/                  servi tel quel : polices, images optimisées, CV, favicon, og-image
+├── public/                  servi tel quel : polices, images optimisées, favicon, og-image
 ├── scripts/
 │   ├── optimize-images.mjs  pipeline sharp → AVIF/WebP + LQIP + manifeste typé
-│   └── postbuild.mjs        404.html (routes profondes sur GitHub Pages) + .nojekyll
+│   └── postbuild.mjs        une page HTML par route, 404.html, .nojekyll, sitemap.xml
 ├── src/
 │   ├── data/                ← TOUT LE CONTENU
 │   │   ├── projects.ts      les projets (cartes d'accueil + pages /projets/<slug>)
@@ -112,9 +114,14 @@ Routes : `/` (accueil), `/projets/<slug>` (une page par projet), `/veille` (arti
 
 La carte empilée de l'accueil, la page détaillée, la navigation « projet suivant » et le compteur sont générés automatiquement. Une clé d'image inexistante fait échouer `npm run build` : impossible de publier une image cassée.
 
-### Remplacer le CV
+### Ajouter le CV
 
-Remplacer `public/documents/nathan-trichet-cv.pdf` par le nouveau PDF (même nom). Tous les liens du site pointent vers ce fichier.
+Le CV n'est pas publié pour l'instant (voir « Confidentialité ») : les liens « CV » sont masqués. Pour l'ajouter :
+
+1. Déposer le PDF à jour dans `public/documents/nathan-trichet-cv.pdf`, **sans téléphone ni adresse postale** (dépôt et site publics).
+2. Dans `src/data/content.ts`, remplacer `cv: null as string | null` par `cv: 'documents/nathan-trichet-cv.pdf' as string | null`.
+
+Les liens du menu et du pied de page (« Télécharger », « Ouvrir le CV ») réapparaissent automatiquement.
 
 ## Animations et interactions
 
@@ -167,25 +174,34 @@ Mobile : FCP 2,1 s · LCP 2,6 s · TBT 60 ms · CLS 0. Les pages `/projets/franc
 
 ### SEO
 
-Titre et description par page, `canonical`, Open Graph et Twitter Card (`public/og-image.jpg`, 1200×630), données structurées JSON-LD `Person`, `robots.txt`, `lang="fr"`. L'URL publique vient de la variable `VITE_SITE_URL` (voir ci-dessous).
+Titre et description par page, `canonical`, Open Graph et Twitter Card (`public/og-image.jpg`, 1200×630), données structurées JSON-LD `Person`, `robots.txt`, `sitemap.xml` (généré au build), `lang="fr"`. L'URL publique vient de la variable `VITE_SITE_URL` (`.env` en local, calculée par le workflow sur GitHub Pages).
 
 ## Déploiement
 
-### Vercel (recommandé)
+### Vercel (alternative)
 
 1. Pousser le dépôt sur GitHub, puis sur [vercel.com](https://vercel.com) : *Add New → Project → Import*.
 2. Vercel détecte Vite : build `npm run build`, dossier `dist`. Rien à changer.
 3. *Settings → Environment Variables* : `VITE_SITE_URL` = l'URL finale, sans `/` final (ex. `https://nathan-trichet.vercel.app`).
 4. Déployer. `vercel.json` gère déjà les routes (`/projets/…`, `/veille`) et le cache longue durée des fichiers versionnés.
 
-### GitHub Pages
+### GitHub Pages (déploiement actuel)
 
-1. Pousser le dépôt sur GitHub (branche `main`).
-2. *Settings → Pages → Source : GitHub Actions*.
-3. Chaque push sur `main` lance [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) : build avec `BASE_PATH=/<nom-du-dépôt>/` (le site vit dans un sous-dossier), puis publication.
-4. Facultatif : variable de dépôt `SITE_URL` (*Settings → Secrets and variables → Actions → Variables*) pour un domaine personnalisé. Pour un dépôt `<utilisateur>.github.io` ou un domaine personnalisé, remplacer `BASE_PATH` par `/` dans le workflow.
+Le site est publié depuis le dépôt `NathanZ3/NathanZ3.github.io`. **Pour mettre le site à jour, il suffit de pousser sur `main`** :
 
-Les routes profondes fonctionnent grâce à `dist/404.html` (copie de l'application, générée par `scripts/postbuild.mjs`).
+```powershell
+git push
+```
+
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) construit puis publie le site en ~1 minute (onglet *Actions* du dépôt pour suivre). Le workflow détecte seul l'adresse :
+
+- dépôt `<utilisateur>.github.io` → site à la racine (`https://<utilisateur>.github.io/`) ;
+- tout autre nom de dépôt → sous-dossier (`https://<utilisateur>.github.io/<dépôt>/`, `BASE_PATH` réglé automatiquement) ;
+- variable de dépôt `SITE_URL` (*Settings → Secrets and variables → Actions → Variables*) → domaine personnalisé.
+
+Pour un nouveau dépôt : *Settings → Pages → Source : GitHub Actions*, puis pousser.
+
+Chaque route (`/projets/<slug>`, `/veille`) a sa propre page HTML générée par `scripts/postbuild.mjs` : elle est servie avec un statut 200 (indexation, aperçus de liens). Toute autre URL passe par `dist/404.html`, qui affiche la page « Hors champ ».
 
 Build local en sous-dossier, pour tester :
 
@@ -201,21 +217,21 @@ Rien n'a été inventé. Ces points sont des **placeholders explicites** à comp
 
 | # | Élément | Où | État actuel |
 | --- | --- | --- | --- |
-| 1 | **URL publique du site** | `.env` → `VITE_SITE_URL=https://example.com` | Placeholder : canonical, Open Graph et JSON-LD pointent vers example.com tant qu'elle n'est pas remplacée (ou définie sur Vercel / via `SITE_URL`) |
+| 1 | **CV à jour** | `public/documents/` + `content.ts` → `site.cv: null` | Le CV de 2024 n'est pas publié (téléphone, adresse, recherche de stage périmée) : liens « CV » masqués. Voir « Ajouter le CV » |
 | 2 | **Démos en ligne** des 3 projets | `projects.ts` → `links.live: null` | Les anciens liens « Voir le site » pointaient vers `#`. Affiché : « Démo en ligne : non disponible » |
 | 3 | **Dépôts de code** France Mobilier et SIO Shop | `projects.ts` → `links.source` | Pointent vers le profil GitHub (comme l'ancien site), pas vers un dépôt dédié |
 | 4 | **Rôle** sur SIO Shop | `projects.ts` → `role: null` | Affiché « À préciser » |
 | 5 | **Équipe** sur France Mobilier et SIO Shop | `projects.ts` → `team: null` | Affiché « À préciser » |
 | 6 | **Date** de la veille « Le Cloud » | `content.ts` → `veille.date: null` | Champ vide dans l'ancien site. Affiché « À préciser » |
-| 7 | **CV PDF obsolète** (octobre 2024) | `public/documents/nathan-trichet-cv.pdf` | Mentionne une recherche de stage, ne cite ni le BTS obtenu ni le poste actuel, et contient téléphone et adresse. À remplacer |
-| 8 | **Année de la certification Pix** | `content.ts` → `certifications` | 2025 sur l'ancien site, 2023 sur le CV PDF. 2025 conservé, à confirmer |
-| 9 | **Sigle « IML »** | `content.ts` | Non développé sur l'ancien site, donc pas développé ici. À ajouter si souhaité |
-| 10 | **Liens de vérification** Pix et Atelier RGPD | `content.ts` → `url: null` | Aucun lien dans l'ancien site : pas de bouton « Voir le diplôme » |
-| 11 | `sitemap.xml` | `public/` | Non créé : nécessite l'URL définitive (point 1) |
+| 7 | **Année de la certification Pix** | `content.ts` → `certifications` | 2025 sur l'ancien site, 2023 sur le CV PDF. 2025 conservé, à confirmer |
+| 8 | **Sigle « IML »** | `content.ts` | Non développé sur l'ancien site, donc pas développé ici. À ajouter si souhaité |
+| 9 | **Liens de vérification** Pix et Atelier RGPD | `content.ts` → `url: null` | Aucun lien dans l'ancien site : pas de bouton « Voir le diplôme » |
 
 ## Confidentialité
 
-Le numéro de téléphone et l'adresse postale figurant dans le CV PDF **ne sont pas affichés** dans les pages : un portfolio public n'en a pas besoin, et le contact passe par l'e-mail (déjà public sur l'ancien site). Ils restent dans le PDF tant qu'il n'est pas remplacé (point 7).
+Le dépôt et le site sont **publics**. Le CV PDF de 2024 contenait le numéro de téléphone et l'adresse postale : il a été retiré du site **et de tout l'historique Git** avant la première publication. Il n'existe plus qu'en local, dans `_private/` et `_legacy/documents/`, deux dossiers ignorés par Git (`.gitignore`).
+
+Le contact passe uniquement par l'e-mail, déjà public sur l'ancien site.
 
 ## Crédits
 

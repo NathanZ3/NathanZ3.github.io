@@ -129,11 +129,13 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
                   </ExternalLink>
                 </li>
               ))}
-              <li>
-                <ExternalLink href={asset(site.cv)}>
-                  <Roll>CV (PDF)</Roll>
-                </ExternalLink>
-              </li>
+              {site.cv && (
+                <li>
+                  <ExternalLink href={asset(site.cv)}>
+                    <Roll>CV (PDF)</Roll>
+                  </ExternalLink>
+                </li>
+              )}
             </ul>
           </div>
           <p data-menu-meta className="t-label text-mute-ink">

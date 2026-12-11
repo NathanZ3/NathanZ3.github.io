@@ -20,7 +20,12 @@ export const site = {
   location: 'Amiens, France',
   timeZone: 'Europe/Paris',
   email: 'nathan.trichet33@gmail.com',
-  cv: 'documents/nathan-trichet-cv.pdf',
+  /**
+   * CV en PDF (chemin dans public/). null = liens « CV » masqués partout.
+   * Le CV de 2024 n'est pas publié (téléphone, adresse, infos périmées) : déposer un CV à jour dans
+   * public/documents/nathan-trichet-cv.pdf puis remettre 'documents/nathan-trichet-cv.pdf' ici.
+   */
+  cv: null as string | null,
   socials: [
     { label: 'GitHub', href: 'https://github.com/NathanZ3/', handle: '@NathanZ3' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nathan-trichet-413b282bb/', handle: 'nathan-trichet' },

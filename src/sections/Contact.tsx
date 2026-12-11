@@ -72,7 +72,9 @@ export function Contact() {
             </p>
           </div>
 
-          <div className="mt-[8vh] grid gap-8 border-t border-ink/30 pt-6 sm:grid-cols-2 md:grid-cols-4">
+          <div
+            className={`mt-[8vh] grid gap-8 border-t border-ink/30 pt-6 sm:grid-cols-2 ${site.cv ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
+          >
             <div>
               <h3 className="t-label">Réseaux</h3>
               <ul className="mt-4 space-y-2 text-lg">
@@ -86,23 +88,25 @@ export function Contact() {
                 ))}
               </ul>
             </div>
-            <div>
-              <h3 className="t-label">Curriculum vitæ</h3>
-              <ul className="mt-4 space-y-2 text-lg">
-                <li>
-                  <a href={asset(site.cv)} download className="inline-flex items-center gap-2">
-                    <Roll>Télécharger (PDF)</Roll>
-                    <Arrow dir="s" className="text-sm" />
-                  </a>
-                </li>
-                <li>
-                  <ExternalLink href={asset(site.cv)} className="inline-flex items-center gap-2">
-                    <Roll>Ouvrir le CV</Roll>
-                    <Arrow dir="ne" className="text-sm" />
-                  </ExternalLink>
-                </li>
-              </ul>
-            </div>
+            {site.cv && (
+              <div>
+                <h3 className="t-label">Curriculum vitæ</h3>
+                <ul className="mt-4 space-y-2 text-lg">
+                  <li>
+                    <a href={asset(site.cv)} download className="inline-flex items-center gap-2">
+                      <Roll>Télécharger (PDF)</Roll>
+                      <Arrow dir="s" className="text-sm" />
+                    </a>
+                  </li>
+                  <li>
+                    <ExternalLink href={asset(site.cv)} className="inline-flex items-center gap-2">
+                      <Roll>Ouvrir le CV</Roll>
+                      <Arrow dir="ne" className="text-sm" />
+                    </ExternalLink>
+                  </li>
+                </ul>
+              </div>
+            )}
             <div>
               <h3 className="t-label">Localisation</h3>
               <p className="mt-4 text-lg">{site.location}</p>

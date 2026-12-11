@@ -3,7 +3,7 @@
 Ce document trace **chaque information de l'ancien portfolio** et indique où elle vit dans le nouveau.
 Règle suivie : le nouveau site est un **sur-ensemble** de l'ancien. Rien n'a été supprimé sans être listé ici, avec la raison.
 
-- Ancien site conservé tel quel dans [`_legacy/`](./_legacy) (instantané : commit `9160d06`, déplacement : commit `510fc76`).
+- Ancien site conservé tel quel dans [`_legacy/`](./_legacy) (instantané : commit `37f3869`, déplacement : commit `9959cdd`). Seule exception : le CV PDF de 2024 (téléphone, adresse), retiré de l'historique avant publication et conservé uniquement en local (`_legacy/documents/`, ignoré par Git).
 - Tout le texte du nouveau site vit dans deux fichiers : [`src/data/content.ts`](./src/data/content.ts) et [`src/data/projects.ts`](./src/data/projects.ts).
 - Statuts : **Repris** (identique) · **Reformulé** (même information, rédaction plus nette) · **Remplacé** (fonction équivalente, autre forme) · **Non affiché** (volontairement, avec la raison).
 
@@ -149,12 +149,12 @@ Toutes les données projets sont dans `src/data/projects.ts` (une entrée par pr
 
 | Info trouvée | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| Visionneuse PDF (iframe) + bouton de téléchargement (`cv.html`) | Liens « Télécharger (PDF) » et « Ouvrir le CV » (pied de page) + « CV (PDF) » (menu) | Remplacé (le PDF s'ouvre dans la visionneuse native du navigateur) |
-| Fichier PDF | `public/documents/nathan-trichet-cv.pdf` (copie identique, renommée) | Repris |
+| Visionneuse PDF (iframe) + bouton de téléchargement (`cv.html`) | Liens « Télécharger (PDF) » et « Ouvrir le CV » (pied de page) + « CV (PDF) » (menu), affichés dès que `site.cv` est renseigné | Remplacé, **masqué pour l'instant** (voir ligne suivante) |
+| Fichier PDF | — (sauvegarde locale `_private/nathan-trichet-cv-2024.pdf`, ignorée par Git) | **Non publié** : il contient téléphone et adresse, et une recherche de stage périmée. Un CV à jour s'ajoute dans `public/documents/` (README, « Ajouter le CV ») |
 | Contenu du PDF : e-mail, formations, Bac pro mention AB, compétences, stages, Anglais B1, centres d'intérêt | Déjà présents sur le site (sections ci-dessus) ; le Brevet 2015 et la durée du stage Discount Micro ont été ajoutés depuis le PDF | Repris |
 | Photo du PDF | Portrait de la section À propos (recadrage buste uniquement) | Repris |
-| Téléphone et adresse postale (PDF) | — | **Non affiché** dans les pages : données personnelles, inutiles pour un portfolio public (le contact passe par l'e-mail déjà public). Elles restent dans le PDF tant qu'il n'est pas remplacé |
-| « Actuellement à la recherche d'un stage afin de valider mon année de BTS » (PDF, 2024) | — | **Non affiché** : obsolète (BTS obtenu, en poste). Le PDF lui-même est à remplacer (voir README) |
+| Téléphone et adresse postale (PDF) | — | **Non affiché** dans les pages : données personnelles, inutiles pour un portfolio public (le contact passe par l'e-mail déjà public). Absentes du dépôt et de son historique |
+| « Actuellement à la recherche d'un stage afin de valider mon année de BTS » (PDF, 2024) | — | **Non affiché** : obsolète (BTS obtenu, en poste) |
 | Certification PIX « 2023 » (PDF) | Certification Pix « 2025 » (site) | Conflit : l'ancien site (plus récent) fait foi → à vérifier (README) |
 
 ## 13. Contact et pied de page — `_legacy/index.html`
@@ -183,6 +183,6 @@ Le script `npm run images` en génère des versions AVIF + WebP responsives (480
 | `_legacy/images/projets/projet3-1.jpg` … `projet3-3.jpg` | `assets/originals/projects/sio-shop/01.png` … `03.png` | `public/images/projects/sio-shop/0X-*` |
 | `_legacy/images/veille/cloud-computing.jpg` (AVIF) | `assets/originals/veille/cloud-computing.avif` | `public/images/veille/cloud-computing-*` |
 | Photo extraite de `_legacy/documents/cv-trichet-nathan.pdf` | `assets/originals/portrait/nathan-source.jpg` | `public/images/portrait/nathan-440.*` + `nathan-dither.png` |
-| `_legacy/documents/cv-trichet-nathan.pdf` | `public/documents/nathan-trichet-cv.pdf` | — |
+| `_legacy/documents/cv-trichet-nathan.pdf` | `_private/nathan-trichet-cv-2024.pdf` (local, ignoré par Git) | Non publié (données personnelles) |
 | `_legacy/images/profile.jpg` (avatar générique) | — | Non repris (placeholder sans contenu) |
 | `_legacy/css/*.css`, `_legacy/js/*.js` | — | Code remplacé par l'application React (`src/`) ; conservés dans `_legacy/` |

@@ -29,14 +29,28 @@ jobs:
 
       - run: npm ci
 
-      - name: Build
-        run: npm run build
+      # Dépôt <compte>.github.io → site servi à la racine (https://<compte>.github.io/).
+      # Tout autre dépôt → sous-dossier (https://<compte>.github.io/<dépôt>/).
+      # La variable de dépôt SITE_URL (Settings → Secrets and variables → Actions → Variables)
+      # remplace l'URL publique, par exemple pour un domaine personnalisé (servi à la racine).
+      - name: Adresse du site
         env:
-          # Site servi sous https://<utilisateur>.github.io/<dépôt>/ → toutes les URL prennent ce préfixe.
-          # Dépôt nommé <utilisateur>.github.io ou domaine personnalisé : remplacer par "/".
-          BASE_PATH: /${{ github.event.repository.name }}/
-          # URL publique (canonical, Open Graph). Surchargeable via la variable de dépôt SITE_URL.
-          VITE_SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "${repo,,}" = "${owner}.github.io" ] || [ -n "$SITE_URL" ]; then
+            base="/"
+            url="${SITE_URL:-https://${owner}.github.io}"
+          else
+            base="/${repo}/"
+            url="https://${owner}.github.io/${repo}"
+          fi
+          echo "BASE_PATH=${base}" >> "$GITHUB_ENV"
+          echo "VITE_SITE_URL=${url%/}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${base} · VITE_SITE_URL=${url%/}"
+
+      - run: npm run build
 
       - uses: actions/upload-pages-artifact@v4
         with:

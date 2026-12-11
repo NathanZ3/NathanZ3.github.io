@@ -4,3 +4,7 @@ dist
 .DS_Store
 Thumbs.db
 .vercel
+
+# Données personnelles : jamais publiées
+_private/
+_legacy/documents/
