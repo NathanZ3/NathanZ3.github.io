@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nathan Trichet — Gestionnaire IML · Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Nathan Trichet, gestionnaire IML au service informatique de la CPAM de la Somme (Amiens). Diplômé d'un BTS SIO option SLAM, passionné par les nouvelles technologies, la cybersécurité et l'IA."
+    />
+    <meta
+      name="keywords"
+      content="portfolio, Nathan Trichet, BTS SIO, SLAM, gestionnaire IML, CPAM de la Somme, cybersécurité, Amiens, Claude Code, IA"
+    />
+    <meta name="author" content="Nathan Trichet" />
+    <meta name="theme-color" content="#0d0d0b" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/martian-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph / réseaux sociaux -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Nathan Trichet — Portfolio" />
+    <meta property="og:title" content="Nathan Trichet — Gestionnaire IML · Portfolio" />
+    <meta
+      property="og:description"
+      content="Gestionnaire IML au service informatique de la CPAM de la Somme. Diplômé BTS SIO (SLAM), passionné de cybersécurité et d'IA."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nathan Trichet — Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nathan Trichet — Gestionnaire IML · Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Gestionnaire IML au service informatique de la CPAM de la Somme. Diplômé BTS SIO (SLAM), passionné de cybersécurité et d'IA."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nathan Trichet",
+        "jobTitle": "Gestionnaire IML",
+        "worksFor": { "@type": "Organization", "name": "CPAM de la Somme" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Amiens", "addressCountry": "FR" },
+        "alumniOf": [
+          { "@type": "EducationalOrganization", "name": "Lycée Edouard Gand" },
+          { "@type": "EducationalOrganization", "name": "Lycée professionnel Saint Charles" }
+        ],
+        "knowsLanguage": ["fr", "en"],
+        "url": "%VITE_SITE_URL%/",
+        "sameAs": ["https://github.com/NathanZ3/", "https://www.linkedin.com/in/nathan-trichet-413b282bb/"]
+      }
+    </script>
+
+    <script>
+      document.documentElement.classList.add('js')
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduced-motion')
+      }
+    </script>
+
+    <!-- CSS critique du préchargeur : peint avant le JS pour un premier affichage immédiat -->
+    <style>
+      @font-face {
+        font-family: 'Archivo';
+        src: url('/fonts/archivo-latin-var.woff2') format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Martian Mono';
+        src: url('/fonts/martian-mono-latin-400.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #0d0d0b;
+      }
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #0d0d0b;
+        color: #eae6dd;
+        font-family: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+        animation: pl-failsafe 0.6s ease 8s forwards;
+      }
+      .pl-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(1rem, 2.4vw, 2rem);
+      }
+      .pl-top,
+      .pl-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: 'Martian Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #9a978f;
+      }
+      .pl-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .pl-count {
+        font-weight: 800;
+        font-stretch: 62%;
+        font-size: clamp(7rem, 26vw, 24rem);
+        line-height: 0.8;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .pl-mask {
+        display: block;
+        overflow: hidden;
+        padding-top: 0.06em;
+      }
+      #pl-num {
+        display: block;
+      }
+      .pl-meta {
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        padding-bottom: 0.6em;
+      }
+      .pl-pixels {
+        display: flex;
+        gap: 4px;
+      }
+      .pl-pixels i {
+        width: 8px;
+        height: 8px;
+        background: #eae6dd;
+        opacity: 0.14;
+      }
+      .pl-pixels i.on {
+        opacity: 1;
+        background: #ff5a1f;
+      }
+      .reduced-motion #preloader {
+        display: none;
+      }
+      @keyframes pl-failsafe {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="preloader" aria-hidden="true">
+      <div class="pl-inner">
+        <div class="pl-top"><span>Nathan Trichet</span><span>Portfolio — 2026</span></div>
+        <div class="pl-bottom">
+          <div class="pl-count"><span class="pl-mask"><span id="pl-num">000</span></span></div>
+          <div class="pl-meta">
+            <div class="pl-pixels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span>Mise au point de la résolution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <noscript>
+      <style>
+        #preloader {
+          display: none;
+        }
+      </style>
+      <main style="font-family: Archivo, Arial, sans-serif; color: #eae6dd; padding: 2rem; max-width: 40rem">
+        <h1>Nathan Trichet</h1>
+        <p>Gestionnaire IML au service informatique de la CPAM de la Somme (Amiens). Diplômé d'un BTS SIO option SLAM.</p>
+        <p>Ce portfolio est une application animée qui nécessite JavaScript.</p>
+        <p>
+          Contact : <a style="color: #ff5a1f" href="mailto:nathan.trichet33@gmail.com">nathan.trichet33@gmail.com</a> ·
+          <a style="color: #ff5a1f" href="https://github.com/NathanZ3/">GitHub</a> ·
+          <a style="color: #ff5a1f" href="https://www.linkedin.com/in/nathan-trichet-413b282bb/">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

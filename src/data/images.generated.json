@@ -1,0 +1,143 @@
+{
+  "portrait/nathan": {
+    "width": 440,
+    "height": 600,
+    "widths": [
+      440
+    ],
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoUABsAPu1qrU+ppiQiMBgIATAdiUATpmmIMAv0c0WxJ7fl6r5687SZj6XAAP6e+SHCLAtFXie9Mld27hKthczyQsm1IKN6JLPkhIwK6qnCV/6NQRia8b/dSDk7VlDAUTAEUAAA",
+    "dither": {
+      "src": "portrait/nathan-dither.png",
+      "width": 891,
+      "height": 1215
+    }
+  },
+  "projects/france-mobilier/01": {
+    "width": 1434,
+    "height": 610,
+    "widths": [
+      480,
+      960,
+      1434
+    ],
+    "lqip": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAABQAwCdASoUAAkAPu1iqk2ppaQiMAgBMB2JaQAAW+s26GbaAAD+6Beuw+S6vUAAAAA="
+  },
+  "projects/france-mobilier/02": {
+    "width": 1000,
+    "height": 839,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUABEAPtFYok2oJSMiN+gBABoJaQAAe0GYOV9QAAD+7Qm7k4ce35VasJm5wQF8rOThZAAA"
+  },
+  "projects/france-mobilier/03": {
+    "width": 1004,
+    "height": 704,
+    "widths": [
+      480,
+      960,
+      1004
+    ],
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoUAA4APu1iqk2ppaQiMAgBMB2JaQAAYdTTxfx9gQAAzfOCtMW1i5ft2yR0o38XNIAAAA=="
+  },
+  "projects/france-mobilier/cover": {
+    "width": 1000,
+    "height": 809,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUABAAPu1iqk2ppaQiMAgBMB2JYwC+SB6RmViU2GjpAAD+6fn6DjU8rQDANm3vZojrA+Q1XcKLJzgFgw94a7eQvWYkorE2OAA="
+  },
+  "projects/sio-connect/01": {
+    "width": 1905,
+    "height": 955,
+    "widths": [
+      480,
+      960,
+      1600,
+      1905
+    ],
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoUAAoAPu1orU2ppqSiMAgBMB2JaQAAWp6iXX/dogAA/uAKjNBUeik/pryHE8YNQAAAAA=="
+  },
+  "projects/sio-connect/02": {
+    "width": 1548,
+    "height": 748,
+    "widths": [
+      480,
+      960,
+      1548
+    ],
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoUAAoAPu1kqU4ppaOiMAgBMB2JZQAAW6/COjbQAP7vvBpfKD0SfkWWd3Av/VlvsiwAAA=="
+  },
+  "projects/sio-connect/03": {
+    "width": 1901,
+    "height": 917,
+    "widths": [
+      480,
+      960,
+      1600,
+      1901
+    ],
+    "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoUAAoAPu1iqU2ppaOiMAgBMB2JZwDCgCHYHcpuQFTWAAD+J7Pdneyx79D3aWpLiDM7A12KqU5MJUlqiEMjUy4+XO/AAA=="
+  },
+  "projects/sio-connect/cover": {
+    "width": 1900,
+    "height": 950,
+    "widths": [
+      480,
+      960,
+      1600,
+      1900
+    ],
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoUAAoAPu1orU6ppiSiMAgBMB2JZwAASiwEOlTj5dnAAP7kIp2xg+P/t3aPgd3dqT0Zc1FfZ1P4cmxXIZqi9qe/BkvPVCAA"
+  },
+  "projects/sio-shop/01": {
+    "width": 886,
+    "height": 585,
+    "widths": [
+      480,
+      886
+    ],
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JYgCdAB59SnjODegA/mZg/A8e1xyhmlMXnHZJ+7mkDAWvtd3nb7u6HQ6lrGgA"
+  },
+  "projects/sio-shop/02": {
+    "width": 884,
+    "height": 580,
+    "widths": [
+      480,
+      884
+    ],
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQAAW+nvEgnBYAD+78KcwcMB/jVr1nvRL5I0e769EAAA"
+  },
+  "projects/sio-shop/03": {
+    "width": 883,
+    "height": 580,
+    "widths": [
+      480,
+      883
+    ],
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwDImB6RYOpCivE54AD+05783Mx5/MvJ3Io7foEWPyxec3QAAA=="
+  },
+  "projects/sio-shop/cover": {
+    "width": 886,
+    "height": 582,
+    "widths": [
+      480,
+      886
+    ],
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgDCgCB7r8T3fXv/coAA/lvJ/naF1JGJr6eoSOxn8wmGLVj1Y5rNdwZW+XgAAAA="
+  },
+  "veille/cloud-computing": {
+    "width": 740,
+    "height": 629,
+    "widths": [
+      480,
+      740
+    ],
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUABEAPu1or1AppaSiqAqpMB2JQA8GQD8saeVN2jO+Rd4AAP7o7mndWK28WJ40IlMr5wmHaH/rQZe3+V9bH/8WxmdpAf7y1X9WwwCx0VoFPcht4KoXjz8IwKf29vbcamzDyLjQAAA="
+  }
+}
