@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Veille technologique sur le Cloud Computing par Trichet Nathan, diplômé BTS SIO, développeur web et designer d'expériences digitales.">
+  <title>Trichet Nathan | Veille Technologique - Cloud Computing</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/projet.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* Styles spécifiques à la page veille */
+    .veille-section {
+      min-height: 100vh;
+      padding-top: 120px;
+      padding-bottom: 80px;
+    }
+    
+    .veille-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .veille-title {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 5rem;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+    }
+    
+    .veille-subtitle {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 30px;
+    }
+    
+    .veille-content {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 50px;
+      margin-bottom: 80px;
+    }
+    
+    .veille-main {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 255, 204, 0.1);
+    }
+    
+    .veille-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .veille-sidebar-block {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 255, 204, 0.1);
+    }
+    
+    .veille-sidebar-title {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .veille-sidebar-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+    
+    .veille-section-title {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      margin-top: 40px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .veille-section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+    
+    .veille-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    
+    .veille-image {
+      width: 100%;
+      border-radius: 10px;
+      margin: 30px 0;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 255, 204, 0.2);
+    }
+    
+    .veille-quote {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+      padding-left: 20px;
+      margin: 30px 0;
+    }
+    
+    .veille-list {
+      margin: 20px 0;
+      padding-left: 20px;
+    }
+    
+    .veille-list-item {
+      margin-bottom: 15px;
+      position: relative;
+      padding-left: 25px;
+    }
+    
+    .veille-list-item::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+    
+    .veille-tag {
+      display: inline-block;
+      padding: 5px 15px;
+      background: rgba(0, 255, 204, 0.1);
+      border-radius: 20px;
+      color: var(--primary);
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+    
+    .veille-tag:hover {
+      background: var(--primary);
+      color: var(--bg-dark);
+    }
+    
+    .veille-source {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 5px;
+    }
+    
+    .veille-source a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .veille-source a:hover {
+      text-decoration: underline;
+    }
+    
+    .veille-date {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 15px;
+    }
+    
+    .veille-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .veille-tool {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 15px;
+      background: rgba(0, 255, 204, 0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 204, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .veille-tool:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 255, 204, 0.2);
+    }
+    
+    .veille-tool-icon {
+      width: 30px;
+      height: 30px;
+    }
+    
+    .veille-tool-name {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    
+    @media (max-width: 992px) {
+      .veille-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .veille-title {
+        font-size: 3.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .veille-title {
+        font-size: 2.5rem;
+      }
+      
+      .veille-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .veille-section-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- WebGL Background -->
+  <canvas id="webgl-bg"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="index.html" class="navbar-brand">Trichet Nathan</a>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a href="index.html" class="nav-btn">Portfolio</a></li>
+        <li class="nav-item"><a href="cv.html" class="nav-btn">CV</a></li>
+        <li class="nav-item"><a href="veille.html" class="nav-btn active">Veille</a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Changer de thème">
+        <span class="theme-icon light">☀️</span>
+        <span class="theme-icon dark">🌙</span>
+      </button>
+      <button class="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Veille Section -->
+  <section class="veille-section container">
+    <div class="veille-header">
+      <h1 class="veille-title">Veille Technologique</h1>
+      <h2 class="veille-subtitle">Le Cloud</h2>
+    </div>
+    
+    <div class="veille-content">
+      <div class="veille-main">
+        <h3 class="veille-section-title">Le cloud c'est quoi?</h3>
+        <p class="veille-text">
+          Le terme Cloud (nuage en anglais), particulièrement dans l'air du temps, recouvre l'ensemble des solutions de stockage distant. En clair, vos données, au lieu d'être stockées sur vos disques durs ou mémoires, sont disponibles sur des serveurs distants et accessibles par internet. Les différents fournisseurs de services cloud disposent à cet effet de gigantesques champs de serveurs de stockages appelés Datacenter. Le Cloud est aussi souvent appelé Cloud Computing ou Nuage Informatique.
+        </p>
+        
+        <img src="images/veille/cloud-computing.jpg" alt="Illustration du Cloud Computing" class="veille-image">
+        
+        <h3 class="veille-section-title">Les avantages</h3>
+        <ul class="veille-list">
+          <li class="veille-list-item">
+            <strong>Le Coût:</strong> Le cloud computing élimine la nécessité d'investir dans du matériel et des logiciels.
+          </li>
+          <li class="veille-list-item">
+            <strong>La Vitesse:</strong> La plupart des services de cloud computing sont fournis en libre-service et à la demande. D'énormes ressources de calcul peuvent donc être mises en œuvre en quelques minutes et en quelques clics, offrant ainsi aux entreprises un haut niveau de flexibilité et les dégageant de la pression liée à la planification de la capacité.
+          </li>
+          <li class="veille-list-item">
+            <strong>La Mise à l'Echelle Mondiale:</strong> La mise à l'échelle élastique est un des avantages des services de cloud computing. En termes de cloud, cela veut dire qu'il est possible de mettre en œuvre la quantité nécessaire de ressources informatiques, par exemple plus ou moins de puissance de calcul, de stockage ou de bande passante, au moment où elles sont nécessaires, là où elles sont nécessaires.
+          </li>
+        </ul>
+        
+        <h3 class="veille-section-title">Les Inconvéniants</h3>
+        <ul class="veille-list">
+          <li class="veille-list-item">
+            <strong>L'obligation de la Connexion Internet:</strong> Si l'utilisateur n'a pas de connexion internet, ou une connexion insuffisante, il ne pourra accéder à sa plateforme de travail.
+          </li>
+          <li class="veille-list-item">
+            <strong>La Sécurité:</strong> la plateforme cloud, si elle est externe (non installée sur le réseau interne ou avec une ouverture extérieure) doit être suffisamment sécurisée pour éviter le risque d'intrusion, de vol des données par piratage.
+          </li>
+        </ul>
+        
+        <h3 class="veille-section-title">Les Différents types de cloud</h3>
+        <ul class="veille-list">
+          <li class="veille-list-item">
+            <strong>Le cloud public:</strong> est détenu et exploité par un fournisseur de services cloud tiers, qui propose des ressources de calcul, telles que des serveurs et du stockage, via Internet.
+          </li>
+          <li class="veille-list-item">
+            <strong>Le cloud privé:</strong> est l'ensemble des ressources du cloud utilisées de façon exclusive par une entreprise ou une organisation.
+          </li>
+          <li class="veille-list-item">
+            <strong>Le cloud hybride:</strong> regroupe les cloud publics et privés, liés par une technologie leur permettant de partager des données et des applications.
+          </li>
+        </ul>
+        
+        <h3 class="veille-section-title">Les différents type de services du cloud</h3>
+        <ul class="veille-list">
+          <li class="veille-list-item">
+            <strong>IaaS (Infrastructure as a service):</strong> La catégorie la plus connu des services cloud. Avec l'IaaS, vous louez une infrastructure informatique (serveurs, machines virtuelles, stockage, réseaux, systèmes d'exploitation) auprès d'un fournisseur de services cloud, avec un paiement en fonction de l'utilisation.
+          </li>
+          <li class="veille-list-item">
+            <strong>PaaS (Platform as a service):</strong> L'expression plateforme en tant que service (PaaS, Platform-as-a-Service) qualifie les services cloud qui offrent un environnement à la demande pour développer, tester, fournir et gérer des applications logicielles. PaaS est conçu pour permettre aux développeurs de créer rapidement des applications web ou mobiles sans avoir à se préoccuper de la configuration ou de la gestion de l'infrastructure de serveurs, de stockage, de réseau et de bases de données nécessaire au développement.
+          </li>
+          <li class="veille-list-item">
+            <strong>SaaS (Software as a service):</strong> le logiciel en tant que service (SaaS, Software-as-a-Service) est une méthode de diffusion d'applications logicielles via Internet, à la demande et en général sur abonnement.
+          </li>
+        </ul>
+        
+        <h3 class="veille-section-title">Les différents fournisseur du Cloud selon les types</h3>
+        <p class="veille-text">
+          <strong>IaaS:</strong> Amazon / IBM / HP / Oracle / VmWare
+        </p>
+        <p class="veille-text">
+          <strong>Paas:</strong> Microsoft / IBM / Oracle / VmWare / OVH
+        </p>
+        <p class="veille-text">
+          <strong>SaaS:</strong> Microsoft / IBM / Google / Amazon
+        </p>
+        
+        <h3 class="veille-section-title">CONCLUSION</h3>
+        <p class="veille-text">
+          Le cloud est une récente innovation. Il accroît l'efficacité et la souplesse des sociétés dans la mesure où il permet de travailler à plusieurs sans contrainte (technique, horaire, géographique…), de gérer à la carte les logiciels et donc les fonctionnalités utilisées, de ne plus s'occuper de tâches longues, compliquées et contraignantes liées à la technique, de gagner du temps en limitant les ressaisies et surtout de faire des économies.
+        </p>
+        <p class="veille-text">
+          Le cloud a pour objectif de décharger l'utilisateur des problématiques serveur et lui permettre de disposer de ses données et de ses outils où qu'il soit, dès qu'il a une connexion Internet.
+        </p>
+        <p class="veille-text">
+          Cependant celui-ci ne reste pas sans faille.
+          L'ONG Greenpeace dénonce, dans son rapport 2010 sur l'impact écologique du secteur informatique, les impacts négatifs de l'informatique en nuage. Selon, Richard Stallman, qui est à l'origine du projet GNU, l'informatique dans le nuage « est un piège ». Les utilisateurs perdent le contrôle de leurs applications. Il le considère comme un concept publicitaire sans intérêt. Selon Larry Ellison, fondateur d'Oracle, le cloud est un phénomène de mode.
+        </p>
+        
+        <div style="margin-top: 50px;">
+          <p class="veille-date"></p>
+        </div>
+      </div>
+      
+      <div class="veille-sidebar">
+        <div class="veille-sidebar-block">
+          <h3 class="veille-sidebar-title">Mots-clés</h3>
+          <div>
+            <span class="veille-tag">Cloud Computing</span>
+            <span class="veille-tag">IaaS</span>
+            <span class="veille-tag">PaaS</span>
+            <span class="veille-tag">SaaS</span>
+            <span class="veille-tag">Cloud Public</span>
+            <span class="veille-tag">Cloud Privé</span>
+            <span class="veille-tag">Cloud Hybride</span>
+            <span class="veille-tag">Datacenter</span>
+          </div>
+        </div>
+        
+        <div class="veille-sidebar-block">
+          <h3 class="veille-sidebar-title">Sources</h3>
+          <p class="veille-source">
+            <a href="https://www.lemondeinformatique.fr/actualites/lire-le-serverless-cartonne-sur-aws-azure-et-gcp-83117.html" target="_blank">Le Monde Informatique - Le serverless cartonne sur AWS, Azure et GCP</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.lemondeinformatique.fr/actualites/lire-sap-renonce-a-sa-preference-s4-hana-sur-azure-83129.html" target="_blank">Le Monde Informatique - SAP renonce à sa préférence S4 HANA sur Azure</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.lemondeinformatique.fr/actualites/lire-aws-rend-redshift-ml-disponible-pour-tous-83097.html" target="_blank">Le Monde Informatique - AWS rend Redshift ML disponible pour tous</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.lemondeinformatique.fr/actualites/lire-avec-oncloud-bouygues-telecom-entreprises-tente-en-solo-l-aventure-du-cloud-de-confiance-83116.html" target="_blank">Le Monde Informatique - Avec OnCloud, Bouygues Telecom Entreprises tente en solo l'aventure du cloud de confiance</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.lemondeinformatique.fr/actualites/lire-databricks-renforce-sa-gouvernance-de-donnees-et-sa-gestion-des-modeles-ml-83093.html" target="_blank">Le Monde Informatique - Databricks renforce sa gouvernance de données et sa gestion des modèles ML</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.itforbusiness.fr/capgemini-et-orange-sassocient-pour-creer-un-cloud-de-confiance-a-la-sauce-microsoft-43433" target="_blank">IT for Business - Capgemini et Orange s'associent pour créer un cloud de confiance à la sauce Microsoft</a>
+          </p>
+          <p class="veille-source">
+            <a href="https://www.itforbusiness.fr/un-etat-des-lieux-de-lopen-source-en-france-43661" target="_blank">IT for Business - Un état des lieux de l'open source en France</a>
+          </p>
+        </div>
+        
+        
+        <div class="veille-sidebar-block">
+          <h3 class="veille-sidebar-title">Acteurs majeurs</h3>
+          <ul class="veille-list">
+            <li class="veille-list-item">AWS (Amazon Web Services)</li>
+            <li class="veille-list-item">Microsoft Azure</li>
+            <li class="veille-list-item">Google Cloud Platform</li>
+            <li class="veille-list-item">IBM Cloud</li>
+            <li class="veille-list-item">Oracle Cloud</li>
+            <li class="veille-list-item">OVHcloud</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Trichet Nathan | Conçu avec <span class="accent-text">passion</span> et <span class="accent-text">créativité</span></p>
+    <div class="footer-links">
+      <a href="https://github.com/NathanZ3/" class="footer-link" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nathan-trichet-413b282bb/" class="footer-link" target="_blank">LinkedIn</a>
+      <a href="mailto:nathan.trichet33@gmail.com" class="footer-link">Email</a>
+    </div>
+    <button class="back-to-top">↑</button>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script>
+    // Theme Toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeToggle = document.querySelector('.theme-toggle');
+      const burger = document.querySelector('.burger');
+      const navMenu = document.querySelector('.navbar-nav');
+      const backToTop = document.querySelector('.back-to-top');
+
+      // Theme Toggle
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+      });
+
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      // Burger Menu
+      burger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        burger.classList.toggle('open');
+      });
+
+      // Back to Top
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.style.opacity = '1';
+        } else {
+          backToTop.style.opacity = '0';
+        }
+      });
+
+      // WebGL Background (simplifié)
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl-bg'), alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const geometry = new THREE.BufferGeometry();
+      const particlesCount = 5000;
+      const posArray = new Float32Array(particlesCount * 3);
+
+      for (let i = 0; i < particlesCount * 3; i += 3) {
+        posArray[i] = (Math.random() - 0.5) * 3000;
+        posArray[i + 1] = (Math.random() - 0.5) * 3000;
+        posArray[i + 2] = (Math.random() - 0.5) * 3000;
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const material = new THREE.PointsMaterial({
+        size: 3,
+        color: 0x00ffcc,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending
+      });
+      const particles = new THREE.Points(geometry, material);
+      scene.add(particles);
+
+      camera.position.z = 800;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        particles.rotation.y += 0.0002;
+        particles.rotation.x += 0.0001;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    });
+  </script>
+</body>
+</html>

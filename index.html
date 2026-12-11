@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Nathan Trichet, diplômé d'un BTS SIO option SLAM et gestionnaire IML au service informatique de la CPAM de la Somme (Amiens). Passionné par les nouvelles technologies et la cybersécurité.">
+  <meta name="keywords" content="portfolio, Nathan Trichet, BTS SIO, SLAM, gestionnaire IML, CPAM de la Somme, cybersécurité, Amiens, Claude Code, IA">
+  <meta name="author" content="Trichet Nathan">
+  <title>Trichet Nathan | Portfolio professionel</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- WebGL Background -->
+  <canvas id="webgl-bg"></canvas>
+
+  <!-- Loader -->
+<div class="loader">
+  <div class="loader-content">
+    <h1 class="loader-title">Trichet Nathan</h1>
+    <div class="loader-progress">
+      <span class="loader-progress-bar"></span>
+    </div>
+  </div>
+</div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#hero" class="navbar-brand">Trichet Nathan</a>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a href="#hero" class="nav-btn">Accueil</a></li>
+        <li class="nav-item"><a href="#profile" class="nav-btn">Profil</a></li>
+        <li class="nav-item"><a href="#experience" class="nav-btn">Expérience</a></li>
+        <li class="nav-item"><a href="#projects" class="nav-btn">Projets</a></li>
+        <li class="nav-item"><a href="#skills" class="nav-btn">Compétences</a></li>
+        <li class="nav-item"><a href="#certifications" class="nav-btn">Certifications</a></li>
+        <li class="nav-item"><a href="#debouches" class="nav-btn">Débouchés</a></li>
+        <li class="nav-item"><a href="#vision" class="nav-btn">Vision</a></li>
+        <li class="nav-item"><a href="veille.html" class="nav-btn" id="veille-link">Veille</a></li>
+        <li class="nav-item"><a href="cv.html" class="nav-btn" id="cv-link">CV</a></li>
+      </ul>
+      <button class="theme-toggle" aria-label="Changer de thème">
+        <span class="theme-icon light">☀️</span>
+        <span class="theme-icon dark">🌙</span>
+      </button>
+      <button class="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero-section">
+    <div class="hero-content container">
+      <h1 class="hero-title">Portfolio</h1>
+      <p class="hero-subtitle">Trichet Nathan | Diplômé BTS SIO option SLAM | Passionné par les nouvelles technologies et la cybersécurité</p>
+      <p class="hero-status"><span class="status-dot"></span> Gestionnaire IML · Service informatique de la CPAM de la Somme</p>
+      <a href="#projects" class="btn btn-primary">Entrez dans mon univers</a>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <section id="profile" class="section">
+    <div class="container">
+      <h2 class="section-title">Mon profil</h2>
+      <div class="profile-content">
+        <div class="profile-text">
+          <blockquote class="profile-quote">
+            Diplômé d'un BTS SIO, je travaille depuis septembre 2025 au <span class="highlight">service informatique de la CPAM de la Somme</span> en tant que <span class="highlight">gestionnaire IML</span>. Curieux et impliqué, je continue d'apprendre et d'évoluer, en particulier en <span class="highlight">cybersécurité</span> et en intelligence artificielle.
+          </blockquote>
+
+          <p>
+            Je me suis intéressé très tôt à la programmation et à la cybersécurité. Après un <span class="highlight">Bac pro Systèmes Numériques</span> (option réseaux), j'ai donc choisi le <span class="highlight">BTS SIO</span> (Services Informatiques aux Organisations, option SLAM) au lycée Edouard Gand d'Amiens, que j'ai obtenu en 2025.
+          </p>
+
+          <p>
+            Aujourd'hui, j'ai fait de cette passion mon métier : je suis <span class="highlight">gestionnaire IML</span> au service informatique de la <span class="highlight">CPAM de la Somme</span>, où je mets mes compétences en pratique au quotidien.
+          </p>
+          
+          <p>
+            Mon intérêt pour la <span class="highlight">programmation</span> et l'école m'ont amené à explorer différents langages comme le C#, le Python, ainsi que les langages web (HTML, CSS, JavaScript, PHP).
+          </p>
+          
+          <p>
+            Fasciné par la <span class="highlight">cybersécurité</span> et le <span class="highlight">pentesting</span>, je m'initie au pentesting afin de mieux comprendre les failles de sécurité et, à terme, pouvoir sécuriser mes propres applications. Mon objectif est de développer progressivement ces compétences tout au long de mon parcours.
+          </p>
+          
+          <p>
+            L'objectif principal serait donc de continuer à approfondir mes connaissances techniques tout en développant une expertise en sécurité informatique, un domaine en constante évolution qui représente un enjeu majeur pour les entreprises aujourd'hui.
+          </p>
+          
+          <div class="profile-values">
+            <div class="value-item">
+              <div class="value-icon">🔍</div>
+              <div class="value-title">Curiosité</div>
+              <div class="value-desc">J'explore constamment de nouvelles technologies et méthodes.</div>
+            </div>
+            
+            <div class="value-item">
+              <div class="value-icon">🛠️</div>
+              <div class="value-title">Adaptabilité</div>
+              <div class="value-desc">Je m'adapte rapidement aux nouveaux environnements techniques.</div>
+            </div>
+            
+            <div class="value-item">
+              <div class="value-icon">🔒</div>
+              <div class="value-title">Rigueur</div>
+              <div class="value-desc">J'accorde une attention particulière à la sécurité et à la qualité du code.</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="profile-skills">
+          <h3 class="profile-subtitle">Intérêts en cybersécurité</h3>
+          <div class="interest-tags">
+            <span class="interest-tag">Pentesting</span>
+            <span class="interest-tag">Sécurité Web</span>
+            <span class="interest-tag">Analyse de vulnérabilités</span>
+            <span class="interest-tag">Ethical Hacking</span>
+          </div>
+
+          <h3 class="profile-subtitle profile-subtitle-spaced">Compétences clés</h3>
+          <div class="interest-tags">
+            <span class="interest-tag">Cybersécurité</span>
+            <span class="interest-tag">Cisco Packet Tracer</span>
+            <span class="interest-tag">HTML</span>
+            <span class="interest-tag">CSS</span>
+            <span class="interest-tag">PHP</span>
+            <span class="interest-tag">SQL</span>
+            <span class="interest-tag">C#</span>
+            <span class="interest-tag">Python</span>
+            <span class="interest-tag">IA / Claude Code</span>
+          </div>
+
+          <h3 class="profile-subtitle profile-subtitle-spaced">En bref</h3>
+          <ul class="profile-facts">
+            <li>💼 Gestionnaire IML · CPAM de la Somme</li>
+            <li>🎓 Diplômé BTS SIO option SLAM (2025)</li>
+            <li>📍 Amiens, France</li>
+            <li>🗣️ Français (natif) · Anglais (B1)</li>
+            <li>🎮 Jeux vidéo · 🔐 Cybersécurité · 🎵 Musique</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Expérience -->
+<section id="experience" class="section container">
+  <h2 class="section-title">Mon parcours</h2>
+  <div class="experience-timeline">
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🎓</div>
+      <h3>Bac pro Systèmes Numériques</h3>
+      <span class="experience-date">sept. 2020 – juin 2023</span>
+      <p class="experience-brief"><strong>Lycée professionnel Saint Charles</strong> (Chauny). Option RISC (Réseaux Informatiques et Systèmes Communicants), mention assez bien. Bases de l'électronique, des réseaux et de l'informatique.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🔧</div>
+      <h3>Stage · Montage &amp; réparation PC</h3>
+      <span class="experience-date">janv. – fév. 2022</span>
+      <p class="experience-brief"><strong>Discount Micro 02</strong> (Soissons). Montage de PC de A à Z, diagnostic et réparation de composants, suppression de virus et remise en état de systèmes d'exploitation.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🛒</div>
+      <h3>Stage · Création de site web</h3>
+      <span class="experience-date">mars – avr. 2023</span>
+      <p class="experience-brief"><strong>3AMC</strong> (Crécy-au-Mont). Conception d'un site internet marchand avec WordPress.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🖥️</div>
+      <h3>BTS SIO option SLAM · Diplômé</h3>
+      <span class="experience-date">sept. 2023 – juin 2025</span>
+      <p class="experience-brief"><strong>Lycée Edouard Gand</strong> (Amiens). Services Informatiques aux Organisations : développement d'applications, bases de données, cybersécurité.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">⚡</div>
+      <h3>Stage · Courant basse tension</h3>
+      <span class="experience-date">oct. – nov. 2023</span>
+      <p class="experience-brief"><strong>EPSMD de Prémontré</strong>. Programmation de PTI (Protection du Travailleur Isolé) et raccordements téléphone / basse tension.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🔗</div>
+      <h3>Projet SIO Connect</h3>
+      <span class="experience-date">2024</span>
+      <p class="experience-brief">Plateforme web de mise en relation entre les étudiants du BTS SIO et les anciens diplômés.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🌐</div>
+      <h3>Stage · Sites web Harmonie</h3>
+      <span class="experience-date">mai – juin 2024</span>
+      <p class="experience-brief"><strong>Harmonie Beauté &amp; gîtes Harmonie</strong> (Amiens). Maquette HTML/CSS servant de prototype, puis modifications des sites WordPress de l'institut et des gîtes.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🏥</div>
+      <h3>Gestionnaire IML</h3>
+      <span class="experience-date">sept. 2025 – aujourd'hui</span>
+      <p class="experience-brief"><strong>CPAM de la Somme</strong> (Amiens). Poste au sein du service informatique de la Caisse Primaire d'Assurance Maladie.</p>
+    </div>
+
+    <div class="experience-card-enhanced">
+      <div class="experience-icon">🤖</div>
+      <h3>Formation IA · Claude Academy</h3>
+      <span class="experience-date">sept. 2026</span>
+      <p class="experience-brief">Montée en compétences sur l'IA générative et le développement assisté par IA avec Anthropic : Claude 101, Claude Code 101, capacités et limites de l'IA.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Projets -->
+  <section id="projects" class="section container">
+    <h2 class="section-title">Mes projets</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="images/projets/project1.jpg" alt="Projet 1" class="project-img" loading="lazy">
+        <div class="project-info">
+          <h3>SIO Connect</h3>
+          <p>SIO Connect est un site qui permet au ancien élèves du BTS SIO du lycée Edouard Gand de se connecter et de montrer leurs parcours avec les élèves actuel en leurs permettant de trouver des stages plus facilement ou en les aidant.</p>
+          <a href="projet1.html" class="btn btn-secondary">Détails</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="images/projets/project2.jpg" alt="Projet 2" class="project-img" loading="lazy">
+        <div class="project-info">
+          <h3>France Mobilier</h3>
+          <p>Devoir sur un Site web MVC pour une entreprise de mobilier.</p>
+          <a href="projet2.html" class="btn btn-secondary">Détails</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="images/projets/project3.jpg" alt="Projet 3" class="project-img" loading="lazy">
+        <div class="project-info">
+          <h3>SIO Shop</h3>
+          <p>Une boutique en ligne minimaliste avec gestion de panier, développée en HTML, CSS et JavaScript, optimisée pour une navigation fluide.</p>
+          <a href="projet3.html" class="btn btn-secondary">Détails</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+<section id="skills" class="section container">
+  <h2 class="section-title">Mes compétences</h2>
+  <div class="skills-grid">
+    <div class="skill-item">
+      <h3>HTML/PHP</h3>
+      <p>Connaissance des bases du langage HTML et PHP : création de structures de pages web simples (titres, paragraphes, liens, images, formulaires).</p>
+    </div>
+    <div class="skill-item">
+      <h3>CSS</h3>
+      <p>Maîtrise des fondamentaux en CSS : mise en forme de pages web, gestion des couleurs, polices, marges, flexbox de base pour le responsive.</p>
+    </div>
+    <div class="skill-item">
+      <h3>JavaScript</h3>
+      <p>Langage JavaScript : utilisation de scripts simples pour interagir ou faire des animations sur une page web.</p>
+    </div>
+    <div class="skill-item">
+      <h3>C#</h3>
+      <p>Connaissances de base en C# : création d'applications console simples, compréhension des concepts fondamentaux de la programmation orientée objet (classes, méthodes, variables).</p>
+    </div>
+    <div class="skill-item">
+      <h3>SQL</h3>
+      <p>Connaissances de base en SQL : création de tables, requêtes simples (SELECT, INSERT, UPDATE, DELETE), utilisation de jointures simples.</p>
+    </div>
+    <div class="skill-item">
+      <h3>Python</h3>
+      <p>Connaissances de base en Python : scripts simples, automatisation de petites tâches et manipulation de données.</p>
+    </div>
+    <div class="skill-item">
+      <h3>Cybersécurité</h3>
+      <p>Bases de la sécurité informatique et du web, initiation au pentesting et à l'analyse de vulnérabilités, sensibilisation au RGPD.</p>
+    </div>
+    <div class="skill-item">
+      <h3>Réseaux · Cisco Packet Tracer</h3>
+      <p>Conception et simulation de réseaux sous Cisco Packet Tracer, acquises pendant le Bac pro SN (option RISC) et le BTS SIO.</p>
+    </div>
+    <div class="skill-item">
+      <h3>IA · Claude Code</h3>
+      <p>Utilisation de l'IA générative pour le développement : Claude et Claude Code, avec une bonne compréhension de leurs capacités et de leurs limites (certifié Claude Academy).</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Certifications (Nouvelle section) -->
+  <section id="certifications" class="section container">
+    <h2 class="section-title">Mes certifications</h2>
+    <div class="certifications-grid">
+      <div class="certification-item">
+        <h3>Certification Pix (2025)</h3>
+        <p>Obtenue dans le cadre du BTS SIO, cette certification atteste de ma maîtrise des compétences numériques essentielles : sécurité informatique, traitement de l'information, collaboration en ligne, culture numérique, et production de contenus multimédias.</p>
+      </div>
+      <div class="certification-item">
+        <h3>Certification Atelier RGPD – CNIL (2023-2024)</h3>
+        <p>Certification obtenue à l’issue d’une formation en ligne, validant ma compréhension des principes du RGPD et des bonnes pratiques en matière de protection des données personnelles.</p>
+      </div>
+      <div class="certification-item">
+        <h3>Claude Academy : Claude 101</h3>
+        <p class="cert-meta">Anthropic · septembre 2026</p>
+        <p>Prise en main de Claude : usages, bonnes pratiques de rédaction de prompts et intégration de l'IA dans le travail au quotidien.</p>
+        <a href="https://academy.claude.com/verify/efe24dccff70ef76b6e645b2cbf558ba" class="cert-link" target="_blank" rel="noopener">Voir le diplôme ↗</a>
+      </div>
+      <div class="certification-item">
+        <h3>Claude Academy : Claude Code 101</h3>
+        <p class="cert-meta">Anthropic · septembre 2026</p>
+        <p>Développement assisté par IA avec Claude Code : travailler dans un projet, éditer du code et automatiser des tâches de développement.</p>
+        <a href="https://academy.claude.com/verify/9777e8cc15fa39e2ec982de3fc83fc3c" class="cert-link" target="_blank" rel="noopener">Voir le diplôme ↗</a>
+      </div>
+      <div class="certification-item">
+        <h3>Claude Academy : AI capabilities and limitations</h3>
+        <p class="cert-meta">Anthropic · septembre 2026</p>
+        <p>Compréhension de ce que l'IA générative sait faire, de ses limites et de la manière de l'utiliser de façon fiable et responsable.</p>
+        <a href="https://academy.claude.com/verify/59e7913cefd8ed6c01bcddaf5772bde1" class="cert-link" target="_blank" rel="noopener">Voir le diplôme ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Débouchés -->
+<section id="debouches" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Débouchés après le BTS SIO</h2>
+      <p class="section-subtitle">Les opportunités professionnelles qui s'offrent après le diplôme : </p>
+    </div>
+    
+    <div class="debouches-container">
+      <div class="debouches-grid">
+        <!-- Poursuite d'études -->
+        <div class="debouche-card">
+          <div class="debouche-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+            </svg>
+          </div>
+          <h3 class="debouche-title">Poursuite d'études</h3>
+          <ul class="debouche-list">
+            <li>Licence professionnelle en informatique</li>
+            <li>Bachelor en développement web ou cybersécurité</li>
+            <li>École d'ingénieur (sur concours ou dossier)</li>
+            <li>Master en informatique</li>
+          </ul>
+        </div>
+        
+        <!-- Débouchés SLAM -->
+        <div class="debouche-card">
+          <div class="debouche-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="debouche-title">Débouchés Pro SLAM</h3>
+          <ul class="debouche-list">
+            <li>Développeur d'applications</li>
+            <li>Développeur web / mobile</li>
+            <li>Intégrateur web</li>
+            <li>Analyste programmeur</li>
+            <li>Chargé d'études informatiques</li>
+          </ul>
+        </div>
+        
+        <!-- Débouchés SISR -->
+        <div class="debouche-card">
+          <div class="debouche-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="debouche-title">Débouchés Pro SISR</h3>
+          <ul class="debouche-list">
+            <li>Administrateur systèmes et réseaux</li>
+            <li>Technicien d'infrastructure</li>
+            <li>Technicien support</li>
+            <li>Responsable cybersécurité</li>
+            <li>Administrateur cloud</li>
+          </ul>
+        </div>
+        
+        <!-- Secteurs d'activité -->
+        <div class="debouche-card">
+          <div class="debouche-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 class="debouche-title">Secteurs d'activité</h3>
+          <ul class="debouche-list">
+            <li>ESN (Entreprises de Services du Numérique)</li>
+            <li>Startups technologiques</li>
+            <li>Services informatiques des entreprises</li>
+            <li>Administrations et collectivités</li>
+            <li>Freelance / Auto-entrepreneur</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="debouche-cta">
+        <p>Le BTS SIO offre de nombreuses perspectives professionnelles dans un secteur en constante évolution et à forte demande.</p>
+        <a href="https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-services-informatiques-aux-organisations-option-a-solutions-d-infrastructure-systemes-et-reseaux" class="btn btn-secondary" target="_blank">En savoir plus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animation des cartes de débouchés au défilement
+document.addEventListener('DOMContentLoaded', () => {
+  const deboucheCards = document.querySelectorAll('.debouche-card');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        // Ajouter un délai progressif pour chaque carte
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 150);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  
+  deboucheCards.forEach(card => {
+    observer.observe(card);
+  });
+});
+</script>
+
+  <!-- Vision -->
+  <section id="vision" class="section container">
+    <h2 class="section-title">Ma vision</h2>
+    <div class="vision-content">
+      <div class="vision-item">
+        <h3>Technologie</h3>
+        <p>Développer des applications performantes en m'appuyant sur des technologies modernes et adaptées aux besoins réels.</p>
+      </div>
+      <div class="vision-item">
+        <h3>Innovation</h3>
+        <p>Explorer de nouvelles tendances du numérique comme l'IA.</p>
+      </div>
+      <div class="vision-item">
+        <h3>Impact</h3>
+        <p>Créer des solutions numériques qui améliorent la vie des utilisateurs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section container">
+    <h2 class="section-title">Contactez-moi</h2>
+    <form id="contact-form" class="contact-form">
+      <input type="text" id="name" name="name" placeholder="Votre nom" required>
+      <input type="email" id="email" name="email" placeholder="Votre email" required>
+      <textarea id="message" name="message" placeholder="Votre message" required></textarea>
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Trichet Nathan | Conçu avec <span class="accent-text">passion</span></p>
+    <div class="footer-links">
+      <a href="https://github.com/NathanZ3/" class="footer-link" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/nathan-trichet-413b282bb/" class="footer-link" target="_blank">LinkedIn</a>
+      <a href="mailto:nathan.trichet33@gmail.com" class="footer-link">Email</a>
+    </div>
+    <button class="back-to-top">↑</button>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
