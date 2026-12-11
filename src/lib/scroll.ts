@@ -47,6 +47,9 @@ export function scrollToTarget(target: string | number | HTMLElement, immediate 
   const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target
   if (el === null) return
   if (lenis) {
+    // Un scroll demandé (lien du menu…) l'emporte sur un verrou en cours : Lenis.start() remettrait
+    // sinon l'animation à zéro au moment où le menu se ferme.
+    if (lenis.isStopped) unlockScroll()
     lenis.scrollTo(el, { immediate, force: true, duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) })
     return
   }

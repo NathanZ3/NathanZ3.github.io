@@ -29,15 +29,24 @@ export function Lightbox({
     const opener = document.activeElement as HTMLElement | null
     lockScroll()
     closeBtn.current?.focus()
-    if (!prefersReducedMotion()) gsap.from(root.current, { autoAlpha: 0, duration: 0.4 })
+    const fade = prefersReducedMotion() ? null : gsap.fromTo(root.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 })
     return () => {
+      fade?.revert()
       unlockScroll()
       opener?.focus()
     }
   }, [])
 
   useLayoutEffect(() => {
-    if (!prefersReducedMotion()) gsap.fromTo(media.current, { autoAlpha: 0, scale: 0.97 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'expo.out' })
+    if (prefersReducedMotion()) return
+    const tween = gsap.fromTo(
+      media.current,
+      { autoAlpha: 0, scale: 0.97 },
+      { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'expo.out' },
+    )
+    return () => {
+      tween.revert()
+    }
   }, [index])
 
   useEffect(() => {

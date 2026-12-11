@@ -20,13 +20,11 @@ interface Props {
  */
 export function DistortImage({ image, alt, sizes, className = '', priority }: Props) {
   const wrap = useRef<HTMLDivElement>(null)
-  const canvas = useRef<HTMLCanvasElement>(null)
 
   useLayoutEffect(() => {
     const el = wrap.current
-    const cv = canvas.current
     const img = el?.querySelector('img')
-    if (!el || !cv || !img || prefersReducedMotion()) return
+    if (!el || !img || prefersReducedMotion()) return
 
     let disposed = false
     let entered = false
@@ -63,18 +61,26 @@ export function DistortImage({ image, alt, sizes, className = '', priority }: Pr
       })
     }, el)
 
+    // Canvas créé à chaque montage : un contexte WebGL détruit (loseContext) ne doit jamais être réutilisé.
+    let cv: HTMLCanvasElement | null = null
     if (useGL) {
+      cv = document.createElement('canvas')
+      cv.setAttribute('aria-hidden', 'true')
+      cv.className = 'pointer-events-none absolute inset-0 h-full w-full'
+      el.appendChild(cv)
+      const canvas = cv
       const target = Math.min(1600, el.offsetWidth * Math.min(window.devicePixelRatio || 1, 2))
       import('../webgl/distortImage')
-        .then(({ createDistortImage }) => createDistortImage({ container: el, canvas: cv, src: imageUrl(image, target) }))
+        .then(({ createDistortImage }) => createDistortImage({ container: el, canvas, src: imageUrl(image, target) }))
         .then((c) => {
           if (disposed) return c.dispose()
           ctrl = c
-          gsap.set(cv, { autoAlpha: 1 })
           if (entered) c.reveal()
         })
         .catch(() => {
-          if (!disposed) gsap.to(img, { autoAlpha: 1, duration: 0.6 })
+          if (disposed) return
+          canvas.remove()
+          gsap.to(img, { autoAlpha: 1, duration: 0.6 })
         })
     }
 
@@ -83,6 +89,7 @@ export function DistortImage({ image, alt, sizes, className = '', priority }: Pr
       unsubscribe()
       ctx.revert()
       ctrl?.dispose()
+      cv?.remove()
     }
   }, [image])
 
@@ -96,7 +103,6 @@ export function DistortImage({ image, alt, sizes, className = '', priority }: Pr
         className="absolute inset-0 h-full w-full"
         imgClassName="h-full w-full object-cover"
       />
-      <canvas ref={canvas} aria-hidden="true" className="pointer-events-none invisible absolute inset-0 h-full w-full opacity-0" />
     </div>
   )
 }

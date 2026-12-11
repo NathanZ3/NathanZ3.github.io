@@ -25,6 +25,16 @@ export function useDocumentMeta(title: string, description = DEFAULT_DESCRIPTION
  *  - data-parallax="10"              : parallaxe verticale (en % de la hauteur)
  * Tout est désactivé si prefers-reduced-motion.
  */
+/** Gris de départ du manifeste : #64625b sur #0d0d0b = 3,2:1 (texte large). */
+const FILL_START = '#64625b'
+
+/**
+ * SplitText découpe le texte en dizaines de <div> : un titre (h1…h6) peut porter l'aria-label
+ * qui restitue le texte d'un bloc ; un <span>/<p> ne le peut pas (ARIA l'interdit) — son parent
+ * doit alors fournir le nom accessible (ex. aria-label sur le <h1> du hero).
+ */
+const splitAria = (el: HTMLElement) => (/^H[1-6]$/.test(el.tagName) ? 'auto' : 'hidden')
+
 export function useScrollAnimations(scope: RefObject<HTMLElement | null>, deps: unknown[] = []) {
   useLayoutEffect(() => {
     if (!scope.current || prefersReducedMotion()) return
@@ -37,6 +47,7 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>, deps: 
           type: kind === 'lines' ? 'lines' : `${kind},lines`,
           mask: 'lines',
           linesClass: 'split-line',
+          aria: splitAria(el),
           autoSplit: true,
           onSplit(self) {
             const targets = kind === 'chars' ? self.chars : kind === 'words' ? self.words : self.lines
@@ -51,16 +62,20 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>, deps: 
         })
       })
 
+      // Mots qui s'allument : on interpole la couleur (repaint seul, pas de layout) depuis un gris
+      // qui garde un contraste ≥ 3:1 sur l'encre — une opacité basse rendrait le texte illisible.
       q('[data-fill]').forEach((el: HTMLElement) => {
         SplitText.create(el, {
           type: 'words',
+          aria: 'none',
           autoSplit: true,
           onSplit(self) {
+            const finals = self.words.map((w) => getComputedStyle(w).color)
             return gsap.fromTo(
               self.words,
-              { opacity: 0.14 },
+              { color: FILL_START },
               {
-                opacity: 1,
+                color: (i: number) => finals[i],
                 ease: 'none',
                 stagger: 0.08,
                 scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 52%', scrub: 0.6 },
@@ -144,7 +159,7 @@ export function usePageIntro(scope: RefObject<HTMLElement | null>) {
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(scope.current)
       const splits = q('[data-intro-chars]').map((el: HTMLElement) =>
-        SplitText.create(el, { type: 'chars,lines', mask: 'lines', linesClass: 'split-line' }),
+        SplitText.create(el, { type: 'chars,lines', mask: 'lines', linesClass: 'split-line', aria: splitAria(el) }),
       )
       const chars = splits.flatMap((s: SplitText) => s.chars)
       const fades = q('[data-intro-fade]')

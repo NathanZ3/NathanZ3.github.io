@@ -97,7 +97,7 @@
     letter-spacing: -0.012em;
   }
   .t-hero {
-    font-size: clamp(5.5rem, min(23vw, 37svh), 26rem);
+    font-size: clamp(4.5rem, min(25vw, 30svh), 26rem);
   }
   .t-xxl {
     font-size: clamp(3.75rem, 13vw, 14rem);
@@ -143,8 +143,8 @@
 
   /* Masques SplitText : on laisse respirer les jambages (ç, g, p…) */
   .split-line-mask {
-    padding-bottom: 0.1em;
-    margin-bottom: -0.1em;
+    padding-block: 0.16em 0.1em;
+    margin-block: -0.16em -0.1em;
   }
 
   /* Bouton pilule avec remplissage qui monte */

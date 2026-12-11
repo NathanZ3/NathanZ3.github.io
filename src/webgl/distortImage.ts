@@ -82,6 +82,7 @@ export async function createDistortImage({
     depth: false,
   })
   const gl = renderer.gl
+  if (!gl || gl.isContextLost()) throw new Error('WebGL indisponible')
   gl.clearColor(0, 0, 0, 0)
 
   const texture = new Texture(gl, {

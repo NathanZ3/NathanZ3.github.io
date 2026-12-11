@@ -104,7 +104,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
                 label={item.label}
                 onClick={onClose}
                 data-menu-link
-                className="t-display flex items-start gap-4 py-[0.04em] text-[clamp(2.9rem,9.5vh,8rem)] transition-opacity duration-500 hover:!opacity-100 focus-visible:!opacity-100 group-hover/menu:opacity-30"
+                className="t-display flex items-start gap-4 py-[0.04em] text-[clamp(2.25rem,min(9.5vh,12.5vw),8rem)] transition-opacity duration-500 hover:!opacity-100 focus-visible:!opacity-100 group-hover/menu:opacity-30"
               >
                 <span className="t-label pt-[0.9em] text-accent">{pad(i + 1)}</span>
                 <span>{item.label}</span>

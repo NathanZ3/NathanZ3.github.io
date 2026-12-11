@@ -1,19 +1,16 @@
-import './styles/index.css'
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { App } from './App'
-import { RouterProvider, parseRoute, stripBase } from './lib/router'
-import { preloadRoute } from './routes'
+/**
+ * Point d'entrée volontairement minuscule.
+ * Le préchargeur est déjà peint par index.html (HTML + CSS inline) : on laisse le navigateur
+ * l'afficher, PUIS on télécharge l'application (React, GSAP, styles) — qui n'est donc
+ * jamais bloquante pour le premier affichage.
+ */
+let started = false
+const start = () => {
+  if (started) return
+  started = true
+  void import('./boot')
+}
 
-// On charge la vue demandée avant le premier rendu (pas de flash de chargement).
-const initialRoute = parseRoute(stripBase(window.location.pathname))
-
-preloadRoute(initialRoute).finally(() => {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <RouterProvider preload={preloadRoute}>
-        <App />
-      </RouterProvider>
-    </StrictMode>,
-  )
-})
+requestAnimationFrame(() => setTimeout(start, 0))
+// Onglet ouvert en arrière-plan : requestAnimationFrame y est suspendu.
+setTimeout(start, 120)

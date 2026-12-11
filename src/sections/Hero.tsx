@@ -48,7 +48,11 @@ export function Hero() {
           <span>({site.location})</span>
         </div>
 
-        <h1 id="hero-title" className="t-display t-hero mt-auto pt-[6svh]">
+        <h1
+          id="hero-title"
+          aria-label={`${site.fullName} — ${hero.title}`}
+          className="t-display t-hero mt-auto pt-[6svh]"
+        >
           <span data-hero-line="1" className="flex items-start justify-between gap-6">
             <span data-intro-chars>{site.firstName}</span>
             <span
@@ -76,7 +80,7 @@ export function Hero() {
               <Link
                 to="/#projets"
                 label="Projets"
-                className="group relative grid size-32 place-items-center overflow-hidden rounded-full border border-paper/40 text-center transition-colors duration-500 hover:border-accent hover:text-ink focus-visible:border-accent focus-visible:text-ink md:size-40"
+                className="group relative grid size-32 place-items-center overflow-hidden rounded-full border border-paper/40 text-center transition-colors duration-500 hover:border-accent hover:text-ink focus-visible:border-accent focus-visible:text-ink md:size-36"
               >
                 <span
                   aria-hidden="true"
