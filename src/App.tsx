@@ -4,7 +4,6 @@ import { View } from './routes'
 import { initSmoothScroll, destroySmoothScroll, scrollToTarget } from './lib/scroll'
 import { intro } from './lib/intro'
 import { Preloader } from './components/Preloader'
-import { Cursor } from './components/Cursor'
 import { Header } from './components/Header'
 import { Menu } from './components/Menu'
 import { PageTransition } from './components/PageTransition'
@@ -38,7 +37,6 @@ export function App() {
         Aller au contenu
       </a>
       <Preloader />
-      <Cursor />
       <Header menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} />
       <Menu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <PageTransition />

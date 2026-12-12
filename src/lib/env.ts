@@ -8,7 +8,7 @@ const matches = (query: string) => typeof window !== 'undefined' && window.match
 
 export const prefersReducedMotion = () => matches('(prefers-reduced-motion: reduce)')
 
-/** Souris / trackpad (pas d'écran tactile) : curseur custom, effets magnétiques, survols WebGL. */
+/** Souris / trackpad (pas d'écran tactile) : effets magnétiques, survols WebGL. */
 export const hasFinePointer = () => matches('(hover: hover) and (pointer: fine)')
 
 let webgl: boolean | null = null

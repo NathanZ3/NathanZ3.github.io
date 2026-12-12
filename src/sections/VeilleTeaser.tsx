@@ -41,8 +41,6 @@ export function VeilleTeaser() {
           label={veille.title}
           tabIndex={-1}
           aria-hidden="true"
-          data-cursor="view"
-          data-cursor-label="Lire"
           className="block md:col-span-6"
         >
           <DistortImage

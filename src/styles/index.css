@@ -73,6 +73,11 @@
   em {
     font-style: normal;
   }
+  /* Curseur du système partout ; la main sur tout ce qui se clique (Tailwind 4 laisse la flèche sur les boutons). */
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
 }
 
 @layer components {
@@ -293,48 +298,6 @@
     mask-size: var(--cell, 6px) var(--cell, 6px);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
-  }
-
-  /* Curseur personnalisé */
-  .cursor-dot,
-  .cursor-ring,
-  .cursor-fill {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    border-radius: 50%;
-    opacity: 0;
-  }
-  .cursor-dot {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    background: var(--color-paper);
-    mix-blend-mode: difference;
-    z-index: 130;
-  }
-  .cursor-ring {
-    width: 42px;
-    height: 42px;
-    margin: -21px 0 0 -21px;
-    border: 1px solid var(--color-paper);
-    mix-blend-mode: difference;
-    z-index: 129;
-  }
-  .cursor-fill {
-    display: grid;
-    place-items: center;
-    width: 104px;
-    height: 104px;
-    margin: -52px 0 0 -52px;
-    background: var(--color-accent);
-    color: var(--color-ink);
-    z-index: 128;
-  }
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
   }
 
   /* Pied de page révélé par en dessous (desktop) */
