@@ -40,7 +40,7 @@ export const projectKinds: Record<ProjectKind, { badge: string; title: string; p
     badge: 'Projet professionnel',
     title: 'En poste',
     period: 'Depuis 2025',
-    intro: 'Des outils conçus pour un usage réel : de vrais besoins, de vrais utilisateurs et une exigence de fiabilité.',
+    intro: 'Nés de besoins réels rencontrés en poste : des outils pensés pour le terrain, avec une exigence de fiabilité.',
   },
   etudes: {
     badge: 'Projet d’études',
@@ -163,6 +163,91 @@ export const projects: Project[] = [
       live: null,
       source: null,
       note: 'Logiciel privé, à usage interne : ni code source ni téléchargement publics.',
+    },
+  },
+  {
+    slug: 'portail-maintenance',
+    title: 'Portail Maintenance',
+    kind: 'pro',
+    year: '2026',
+    category: 'Application web (maquette)',
+    context: 'Maquette — présentation informelle d’un besoin',
+    team: 'Projet individuel',
+    role: 'Conception et réalisation de la maquette, de l’interface à la logique',
+    summary:
+      'La maquette d’un portail pour le service informatique : suivre le stock d’un arrivage de postes, de stations d’accueil et d’écrans, et laisser les agents réserver eux-mêmes leur créneau pour changer de PC.',
+    description: [
+      'Quand un arrivage de nouveaux postes arrive, il faut savoir où en est chaque machine : disponible, « ghostée » (le système y est déjà installé à partir d’une image) ou déployée — chez qui, dans quel service, avec quelle station d’accueil et en remplacement de quel ancien PC. Il faut aussi organiser le passage des agents pour l’échange de leur poste.',
+      'J’ai réalisé cette maquette pour présenter ce besoin de façon concrète, sans cadre officiel : plutôt qu’une description sur le papier, une interface que l’on peut manipuler, avec un module de stock et un module de prise de rendez-vous.',
+      'C’est bien une maquette, pas un outil déployé : elle tient dans un seul fichier HTML et garde ses données dans le navigateur. Une vraie mise en service demanderait un serveur et une base de données partagée.',
+    ],
+    sections: [
+      {
+        title: 'Le stock, poste par poste',
+        paragraphs: [
+          'Un stock par année, découpé en trois types de postes : normal, évolué et hybride. Chaque machine a sa fiche : numéro d’inventaire, nom du PC, agent et service, date de déploiement, ancien poste remplacé, station d’accueil associée et notes.',
+          'Le statut se change d’un clic depuis la carte du poste, et les compteurs et barres de progression se mettent à jour aussitôt. Les stations d’accueil et les écrans ont leur propre stock, sur le même principe.',
+          'Pour ne rien ressaisir, l’inventaire s’importe depuis un fichier Excel ou CSV (les colonnes sont reconnues automatiquement) et s’exporte en CSV.',
+        ],
+      },
+      {
+        title: 'Les rendez-vous, côté service informatique',
+        paragraphs: [
+          'Le service crée une campagne : nom, lieu, consigne pour les agents, nombre maximal de rendez-vous par jour et jours ouverts, choisis sur un calendrier. Il n’a plus qu’à partager un lien aux agents.',
+          'Il suit ensuite le remplissage jour par jour (disponible, presque complet, complet), consulte toutes les réservations, triées ou regroupées par service, en ajoute à la main si besoin et exporte la liste en CSV.',
+        ],
+      },
+      {
+        title: 'Les rendez-vous, côté agent',
+        paragraphs: [
+          'L’agent réserve en trois étapes : choix du jour, informations, confirmation. Les jours complets sont bloqués et une seule réservation est possible par personne.',
+          'Il peut ajouter le rendez-vous à son agenda (fichier .ics), puis le retrouver avec son nom pour changer de date ou l’annuler, sans avoir à appeler le service informatique.',
+        ],
+      },
+      {
+        title: 'Comment je l’ai construite',
+        paragraphs: [
+          'En HTML, CSS et JavaScript, sans framework, dans un seul fichier qui s’ouvre n’importe où. Les données sont conservées dans le navigateur (localStorage), l’import Excel s’appuie sur la bibliothèque SheetJS et l’interface propose un thème sombre et un thème clair. Réalisée avec l’aide de Claude Code.',
+        ],
+      },
+    ],
+    features: [
+      'Stock annuel de postes : normal, évolué, hybride',
+      'Fiche par poste : inventaire, agent, service, ancien poste, station d’accueil',
+      'Statuts disponible, ghosté, déployé, modifiables d’un clic',
+      'Stocks dédiés aux stations d’accueil et aux écrans',
+      'Import Excel / CSV avec reconnaissance des colonnes, export CSV',
+      'Recherche instantanée (accents ignorés) et filtres par statut et par type',
+      'Campagnes de rendez-vous : jours ouverts, capacité par jour, lieu, consigne',
+      'Lien de réservation à partager aux agents',
+      'Réservation en trois étapes, une seule par agent, ajout à l’agenda (.ics)',
+      'Changement de date ou annulation par l’agent lui-même',
+      'Suivi par jour et par service, export CSV des réservations',
+      'Thème sombre et thème clair',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'SheetJS (import Excel)'],
+    cover: {
+      src: 'projects/portail-maintenance/cover',
+      alt: 'Maquette Portail Maintenance, stock 2026 : compteurs total, déployés, ghostés et disponibles, filtres et cartes des postes (données de démonstration)',
+    },
+    gallery: [
+      {
+        src: 'projects/portail-maintenance/01',
+        alt: 'Campagne de rendez-vous côté service informatique : calendrier de juin coloré selon le remplissage et réservations du jour sélectionné (données de démonstration)',
+      },
+      {
+        src: 'projects/portail-maintenance/02',
+        alt: 'Page de réservation côté agent, étape 3 : récapitulatif du rendez-vous avant confirmation (données de démonstration)',
+      },
+      {
+        src: 'projects/portail-maintenance/03',
+        alt: 'Stock d’écrans 2026 : compteurs, filtres et cartes par écran avec taille, marque, modèle et agent (données de démonstration)',
+      },
+    ],
+    links: {
+      live: null,
+      source: null,
+      note: 'Maquette présentée en interne, de façon informelle : ni démo ni code publics.',
     },
   },
   {

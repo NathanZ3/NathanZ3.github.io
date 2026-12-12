@@ -79,29 +79,29 @@ L'ordre est désormais antéchronologique (le plus récent en haut).
 
 ## 7. Projets — `_legacy/index.html` (cartes) + `projet1.html`, `projet2.html`, `projet3.html`
 
-Toutes les données projets sont dans `src/data/projects.ts` (une entrée par projet → carte d'accueil + page `/projets/<slug>`).
+Toutes les données projets sont dans `src/data/projects.ts` (une entrée par projet → carte d'accueil + page `/projets/<slug>`). Les projets sont désignés ici par leur `slug`, l'ordre du tableau pouvant changer.
 
 | Info trouvée | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| **SIO Connect** (`projet1.html`) : titre, 2024, « Développement Web » | `projects[0]` : `title`, `year`, `category` | Repris |
-| Description (connexion anciens/nouveaux élèves du lycée Edouard Gand, stages, échanges) | `projects[0].description` | Reformulé (fautes corrigées) |
-| Rôle : binôme, interface, fonctionnalités & animations JS, compatibilité navigateurs, page administrateur | `projects[0].team` + `role` + section « Mon rôle » | Repris |
-| Fonctionnalités (5) : authentification, tableau de bord admin, données temps réel, responsive, notifications mail | `projects[0].features` | Repris |
-| Technologies : HTML, CSS, JavaScript, PHP, MySQL | `projects[0].stack` | Repris |
-| Lien « Code source » → `github.com/NathanZ3/SIO-CONNECT/.../Projet_AnciensEleves.zip` | `projects[0].links.source` | Repris |
+| **SIO Connect** (`projet1.html`) : titre, 2024, « Développement Web » | `sio-connect` : `title`, `year`, `category` | Repris |
+| Description (connexion anciens/nouveaux élèves du lycée Edouard Gand, stages, échanges) | `sio-connect.description` | Reformulé (fautes corrigées) |
+| Rôle : binôme, interface, fonctionnalités & animations JS, compatibilité navigateurs, page administrateur | `sio-connect.team` + `role` + section « Mon rôle » | Repris |
+| Fonctionnalités (5) : authentification, tableau de bord admin, données temps réel, responsive, notifications mail | `sio-connect.features` | Repris |
+| Technologies : HTML, CSS, JavaScript, PHP, MySQL | `sio-connect.stack` | Repris |
+| Lien « Code source » → `github.com/NathanZ3/SIO-CONNECT/.../Projet_AnciensEleves.zip` | `sio-connect.links.source` | Repris |
 | Lien « Voir le site » → `#` (aucune démo) | `links.live: null` → « Démo en ligne : non disponible » | Placeholder explicite (voir README) |
-| Carte d'accueil : « SIO Connect est un site qui permet au ancien élèves… » | `projects[0].summary` | Reformulé (fautes corrigées) |
-| **France Mobilier** (`projet2.html`) : 2025, « Projet Académique », cahier des charges MVC, recherche par catégorie | `projects[1]` (`context`, `description`) | Repris |
+| Carte d'accueil : « SIO Connect est un site qui permet au ancien élèves… » | `sio-connect.summary` | Reformulé (fautes corrigées) |
+| **France Mobilier** (`projet2.html`) : 2025, « Projet Académique », cahier des charges MVC, recherche par catégorie | `france-mobilier` (`context`, `description`) | Repris |
 | « Mon approche » (base de données fournie, MVC, menu déroulant dynamique, progrès PHP/SQL) | section « Mon approche » | Repris |
-| Fonctionnalité : recherche de meubles par catégorie | `projects[1].features` | Repris |
-| Technologies : HTML/PHP, SQL, MVC | `projects[1].stack` | Repris |
+| Fonctionnalité : recherche de meubles par catégorie | `france-mobilier.features` | Repris |
+| Technologies : HTML/PHP, SQL, MVC | `france-mobilier.stack` | Repris |
 | Lien source → profil GitHub ; démo → `#` | `links.source` (profil GitHub) ; `links.live: null` | Repris / placeholder |
-| Carte d'accueil : « Devoir sur un Site web MVC pour une entreprise de mobilier. » | `projects[1].summary` | Reformulé |
-| **SIO Shop** (`projet3.html`) : 2025, « Développement WinForm C# », titre de page « E-Commerce Flux » | `projects[2]` (`category: 'Application WinForms C#'`) | Repris (le titre « E-Commerce Flux » était un reste de gabarit, non repris) |
-| Description (concession automobile fictive, remplace Excel, BDD clients/produits/employés/ventes) | `projects[2].description` | Repris |
-| Fonctionnalités (6) : recherche par nom, création de clients, authentification admin, modification clients, historique d'achat, véhicules en stock | `projects[2].features` | Repris |
+| Carte d'accueil : « Devoir sur un Site web MVC pour une entreprise de mobilier. » | `france-mobilier.summary` | Reformulé |
+| **SIO Shop** (`projet3.html`) : 2025, « Développement WinForm C# », titre de page « E-Commerce Flux » | `sio-shop` (`category: 'Application WinForms C#'`) | Repris (le titre « E-Commerce Flux » était un reste de gabarit, non repris) |
+| Description (concession automobile fictive, remplace Excel, BDD clients/produits/employés/ventes) | `sio-shop.description` | Repris |
+| Fonctionnalités (6) : recherche par nom, création de clients, authentification admin, modification clients, historique d'achat, véhicules en stock | `sio-shop.features` | Repris |
 | Conclusion (2 paragraphes) | section « Conclusion » | Repris |
-| Technologies : C#, Windows Forms, SQL | `projects[2].stack` | Repris |
+| Technologies : C#, Windows Forms, SQL | `sio-shop.stack` | Repris |
 | Carte d'accueil : « Une boutique en ligne minimaliste avec gestion de panier, développée en HTML, CSS et JavaScript » | — | **Corrigé** : contredit la page détaillée (application WinForms C#). La page détaillée fait foi → `summary` réécrit à partir d'elle |
 | Images : 3 couvertures + 9 captures (voir § 13) | `cover` + `gallery` de chaque projet, textes alternatifs réécrits d'après le contenu réel des captures | Repris |
 | Navigation précédent / suivant entre projets | Bloc « Projet suivant » (boucle) + « Tous les projets » | Remplacé |
@@ -193,7 +193,7 @@ Absents de l'ancien site, ajoutés à la demande de Nathan.
 
 | Info trouvée (source) | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| **B&R**, outil de migration de postes Windows : fonctionnalités, données migrées, garanties de fiabilité et de sécurité (dossier local `hermes`, briefing `audit/contexte_br.md`, notes de version `news.txt`) | `projects[0]` (`src/data/projects.ts`) → carte d'accueil + page `/projets/br` | Ajouté, rédigé à partir de ces documents |
+| **B&R**, outil de migration de postes Windows : fonctionnalités, données migrées, garanties de fiabilité et de sécurité (dossier local `hermes`, briefing `audit/contexte_br.md`, notes de version `news.txt`) | entrée `br` de `src/data/projects.ts` → carte d'accueil + page `/projets/br` | Ajouté, rédigé à partir de ces documents |
 | Version 3.5, mention « Usage interne — Pôle Maintenance » (`version_info.txt`) ; noms successifs Hermes → Migralis → B&R (exécutables du dossier `Version/`) | `role`, `context`, section « Comment je l'ai construit » | Ajouté |
 | Pile technique : Python 3.13, PyQt6, PyInstaller (`requirements.txt`) ; ~26 000 lignes de Python (`BR.py`, `br/`, `ui/`), 58 scripts de test (`tests/`), 73 commits d'un seul auteur | `stack`, `team`, section « Comment je l'ai construit » | Ajouté (chiffres comptés dans le dépôt) |
 | Liens de téléchargement ou de code source | — | **Volontairement absents** : logiciel privé, non distribué. `links.note` affiche « Logiciel privé, à usage interne : ni code source ni téléchargement publics » |
@@ -214,3 +214,17 @@ Demandé par Nathan : faire apparaître clairement que SIO Connect, France Mobil
 | Après le BTS : entrée directe dans la vie active (BTS juin 2025, poste septembre 2025) | `afterBts.note` (section Débouchés) | Ajouté |
 | Ancien titre « Du Bac pro au service informatique de la *CPAM*. » | `about.title` → « De l'école au *terrain*. » | Remplacé (le poste à la CPAM reste dans le premier paragraphe) |
 | Curseur personnalisé (point, anneau, disque « Voir / Lire / Agrandir / Suivant ») | — | **Retiré** : curseur du système partout, main sur les liens et boutons, loupe sur les images de galerie |
+
+### Décembre 2026 — Portail Maintenance (maquette)
+
+Demandé par Nathan : ajouter en projet professionnel la maquette HTML du dossier local `travail` (gestion du stock d'un arrivage de postes, stations d'accueil et écrans, et prise de rendez-vous des agents pour changer de poste), présentée de façon non officielle pour illustrer un besoin.
+
+| Info trouvée (source) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| Maquette « Portail Maintenance » (`travail/maintenance.html`, fichier daté de mai 2026) : modules Parc, Docks, Écrans et RDV, page de réservation pour les agents | entrée `portail-maintenance` de `src/data/projects.ts` (`kind: 'pro'`) → carte d'accueil + page `/projets/portail-maintenance` | Ajouté, rédigé à partir du code de la maquette |
+| Présentée « en mode pas officiel », pour montrer un besoin (Nathan) | `context`, `description`, `links.note` (« Maquette présentée en interne, de façon informelle : ni démo ni code publics ») | Ajouté. La page précise que ce n'est pas un outil déployé : données gardées dans le navigateur (`localStorage`) |
+| Fonctionnalités (stock par année et par type, statuts, fiches, import Excel/CSV, campagnes RDV, réservation en 3 étapes, une réservation par personne, `.ics`, modification/annulation, exports CSV, thèmes) | `features`, sections « Le stock, poste par poste », « Les rendez-vous… », « Comment je l'ai construite » | Ajouté (lu dans le code) |
+| Pile : HTML, CSS, JavaScript sans framework, `localStorage`, SheetJS | `stack` | Ajouté |
+| Projet individuel ; réalisé avec l'aide de Claude Code (dossier `travail/.claude/`) | `team`, section « Comment je l'ai construite » | Ajouté, **à valider par Nathan** |
+| Captures d'écran | `assets/originals/projects/portail-maintenance/` (cover + 01-03) | Réalisées sur une copie de la maquette remplie de **données fictives** (noms inventés, adresses `@exemple.fr`, numéros « INV-26-001 », « ECR-26-001 »). Le préfixe d'inventaire et le format de nom de poste suggérés dans les formulaires de la maquette n'apparaissent ni dans les textes ni dans les images |
+| Intro du groupe « En poste » : « de vrais utilisateurs » | `projectKinds.pro.intro` → « Nés de besoins réels rencontrés en poste… » | Reformulé : une maquette n'a pas d'utilisateurs réels |

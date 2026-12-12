@@ -227,6 +227,7 @@ Rien n'a été inventé. Ces points sont des **placeholders explicites** à comp
 | 7 | **Année de la certification Pix** | `content.ts` → `certifications` | 2025 sur l'ancien site, 2023 sur le CV PDF. 2025 conservé, à confirmer |
 | 8 | **Sigle « IML »** | `content.ts` | Non développé sur l'ancien site, donc pas développé ici. À ajouter si souhaité |
 | 9 | **Liens de vérification** Pix et Atelier RGPD | `content.ts` → `url: null` | Aucun lien dans l'ancien site : pas de bouton « Voir le diplôme » |
+| 10 | **Portail Maintenance** : « Projet individuel » et « réalisée avec l'aide de Claude Code » | `projects.ts` → entrée `portail-maintenance` (`team`, section « Comment je l'ai construite ») | Déduits du dossier de la maquette (un seul fichier, dossier `.claude/`), à confirmer |
 
 ## Confidentialité
 
@@ -237,4 +238,4 @@ Le contact passe uniquement par l'e-mail, déjà public sur l'ancien site.
 ## Crédits
 
 - Polices sous licence SIL Open Font License : Archivo (Omnibus-Type), Bodoni Moda (indestructible type*), Martian Mono (Evil Martians).
-- Captures d'écran et illustrations : reprises de l'ancien portfolio.
+- Captures d'écran et illustrations des projets d'études : reprises de l'ancien portfolio. Captures de B&R et du Portail Maintenance : réalisées pour ce site, avec des données fictives.

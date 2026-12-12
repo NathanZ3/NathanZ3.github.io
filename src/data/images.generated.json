@@ -91,6 +91,46 @@
     ],
     "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoUABAAPu1iqk2ppaQiMAgBMB2JYwC+SB6RmViU2GjpAAD+6fn6DjU8rQDANm3vZojrA+Q1XcKLJzgFgw94a7eQvWYkorE2OAA="
   },
+  "projects/portail-maintenance/01": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAgCdASoUAA0APu1iqU2tJaOiMAgBoB2JZwAAifQAAP7wV0nCJ/t1940C//TXwAA="
+  },
+  "projects/portail-maintenance/02": {
+    "width": 1200,
+    "height": 1060,
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQBACdASoUABIAPu1mq0+ppSOiMBgIATAdiWUAyrQPR0P1cDUxPNOkIAD+8rSs2gZzKsCArhfeqPN9pkaKJ3qM9hQAAA=="
+  },
+  "projects/portail-maintenance/03": {
+    "width": 1200,
+    "height": 1060,
+    "widths": [
+      480,
+      960,
+      1200
+    ],
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAwCdASoUABIAPu1usFIppiSiqAgBMB2JZwDNhBi5jgAA/vA7hsw+nNoCkFLg6Z+GdJy5QAA="
+  },
+  "projects/portail-maintenance/cover": {
+    "width": 1600,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAgCdASoUAA0APu1iqU2ppaQiMAgBMB2JZwAAhAwAAP7wOhwQX3WOcFc5bkuA2kwAAA=="
+  },
   "projects/sio-connect/01": {
     "width": 1905,
     "height": 955,
