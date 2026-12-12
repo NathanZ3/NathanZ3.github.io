@@ -1,5 +1,11 @@
 import { journey } from '../data/content'
-import { SectionLabel } from '../components/ui'
+import { getProject } from '../data/projects'
+import { Link } from '../lib/router'
+import { Arrow, SectionLabel } from '../components/ui'
+
+/** Titre affiché par la transition de page : celui du projet visé, sinon celui de l'étape. */
+const linkLabel = (link: string, fallback: string) =>
+  (link.startsWith('/projets/') && getProject(link.slice('/projets/'.length))?.title) || fallback
 
 /** Parcours : chronologie en lignes éditoriales, du plus récent au plus ancien. */
 export function Journey() {
@@ -38,7 +44,16 @@ export function Journey() {
                 )}
               </div>
               <div className="transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-2 md:col-span-7">
-                <h3 className="text-[clamp(1.35rem,2.1vw,2rem)] font-bold leading-tight tracking-tight">{item.title}</h3>
+                <h3 className="text-[clamp(1.35rem,2.1vw,2rem)] font-bold leading-tight tracking-tight">
+                  {item.link ? (
+                    <Link to={item.link} label={linkLabel(item.link, item.title)} className="uline">
+                      {item.title}
+                      <Arrow dir="e" className="ml-[0.3em] inline-block text-[0.6em] text-accent" />
+                    </Link>
+                  ) : (
+                    item.title
+                  )}
+                </h3>
                 {(item.org || item.place) && (
                   <p className="t-label mt-2 text-mute-paper">{[item.org, item.place].filter(Boolean).join(' — ')}</p>
                 )}

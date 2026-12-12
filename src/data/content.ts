@@ -35,39 +35,48 @@ export const site = {
 export const hero = {
   kicker: 'Portfolio — Édition 2026',
   title: 'Portfolio',
-  tagline: 'Diplômé d’un BTS SIO option SLAM, passionné par les nouvelles technologies et la cybersécurité.',
+  tagline: 'Diplômé d’un BTS SIO option SLAM, passionné par les nouvelles technologies, la cybersécurité et l’IA.',
   status: 'Gestionnaire IML · Service informatique de la CPAM de la Somme',
   cta: 'Entrez dans mon univers',
 }
 
 /** Grand texte qui se « remplit » au scroll. */
 export const manifesto =
-  'Diplômé d’un BTS SIO, je travaille depuis septembre 2025 au *service informatique de la CPAM de la Somme* en tant que *gestionnaire IML*. Curieux et impliqué, je continue d’apprendre et d’évoluer — en particulier en *cybersécurité* et en *intelligence artificielle*.'
+  'Diplômé d’un BTS SIO, je travaille depuis septembre 2025 au *service informatique de la CPAM de la Somme* en tant que *gestionnaire IML* : au contact des agents, je les dépanne et j’apprends chaque jour en équipe. Curieux et impliqué, je continue d’évoluer — en particulier en *cybersécurité* et en *intelligence artificielle*.'
 
 export const about = {
-  title: 'Du Bac pro au service informatique de la *CPAM*.',
+  title: 'De l’école au *terrain*.',
   paragraphs: [
-    'Je me suis intéressé très tôt à la programmation et à la cybersécurité. Après un Bac pro Systèmes Numériques (option réseaux), j’ai choisi le BTS SIO — Services Informatiques aux Organisations, option SLAM — au lycée Edouard Gand d’Amiens, obtenu en 2025.',
-    'Aujourd’hui, j’ai fait de cette passion mon métier : je suis gestionnaire IML au service informatique de la CPAM de la Somme, où je mets mes compétences en pratique au quotidien.',
-    'Mon intérêt pour la programmation et l’école m’ont amené à explorer différents langages : C#, Python, ainsi que les langages du web (HTML, CSS, JavaScript, PHP).',
-    'Fasciné par la cybersécurité, je m’initie au pentesting pour mieux comprendre les failles de sécurité et, à terme, sécuriser mes propres applications. Mon objectif : développer ces compétences progressivement, tout au long de mon parcours.',
-    'Le cap reste le même : continuer à approfondir mes connaissances techniques tout en construisant une expertise en sécurité informatique — un domaine en constante évolution, et un enjeu majeur pour les entreprises aujourd’hui.',
+    'Depuis septembre 2025, ma passion est devenue mon métier : je suis gestionnaire IML au service informatique de la CPAM de la Somme. En clair, je fais de l’informatique au contact direct des agents : je prends en charge leurs tickets, je cherche d’où vient le problème et je les dépanne, au quotidien.',
+    'Ce poste m’a énormément appris, à commencer par le travail en équipe : partager ce que l’on sait, s’appuyer les uns sur les autres, avancer ensemble. Être au contact des agents m’a aussi appris à écouter un besoin et à expliquer les choses simplement — des compétences qu’aucun cours ne remplace vraiment.',
+    'L’IA est devenue un outil très puissant dans nos métiers, et je m’en sers beaucoup : pour programmer, pour le réseau, et jusque dans le dépannage, quand je traite les tickets des agents. Bien utilisée — en gardant un œil critique sur ce qu’elle propose —, elle fait gagner un temps précieux. Je me suis d’ailleurs formé à son usage avec la Claude Academy d’Anthropic.',
+    'Côté développement aussi, le cap a changé : après les projets d’études du BTS, je conçois aujourd’hui B&R, un logiciel de migration de postes Windows pensé pour un vrai usage, avec ce que cela exige de rapidité et de fiabilité.',
+    'Tout a commencé par un intérêt précoce pour la programmation et la cybersécurité. Après un Bac pro Systèmes Numériques (option réseaux), j’ai choisi le BTS SIO — Services Informatiques aux Organisations, option SLAM — au lycée Edouard Gand d’Amiens, obtenu en 2025. J’y ai exploré plusieurs langages : C#, Python et ceux du web (HTML, CSS, JavaScript, PHP).',
+    'La cybersécurité reste ma boussole. Je m’initie au pentesting pour comprendre les failles de sécurité de l’intérieur et, à terme, mieux sécuriser mes propres applications. Le cap ne change pas : continuer d’apprendre et construire, pas à pas, une vraie expertise en sécurité informatique — un domaine en constante évolution, et un enjeu majeur pour toutes les organisations.',
   ],
   portrait: {
     src: 'portrait/nathan' as ImageKey,
     alt: 'Portrait de Nathan Trichet, en chemise blanche devant un mur bleu',
   },
   facts: [
-    { label: 'Poste', value: 'Gestionnaire IML · CPAM de la Somme' },
+    { label: 'Poste', value: 'Gestionnaire IML · CPAM de la Somme, depuis septembre 2025' },
+    { label: 'Au quotidien', value: 'Tickets et dépannage des agents, en équipe' },
     { label: 'Diplôme', value: 'BTS SIO option SLAM (2025)' },
     { label: 'Basé à', value: 'Amiens, France' },
     { label: 'Langues', value: 'Français (natif) · Anglais (B1)' },
     { label: 'Hors écran', value: 'Jeux vidéo · Cybersécurité · Musique' },
   ],
   values: [
-    { title: 'Curiosité', text: 'J’explore constamment de nouvelles technologies et méthodes.' },
-    { title: 'Adaptabilité', text: 'Je m’adapte rapidement aux nouveaux environnements techniques.' },
-    { title: 'Rigueur', text: 'J’accorde une attention particulière à la sécurité et à la qualité du code.' },
+    { title: 'Curiosité', text: 'J’explore constamment de nouvelles technologies et de nouvelles méthodes — l’IA en tête.' },
+    {
+      title: 'Adaptabilité',
+      text: 'Je m’adapte rapidement aux nouveaux environnements techniques, comme à chaque agent que je dépanne.',
+    },
+    {
+      title: 'Rigueur',
+      text: 'J’accorde une attention particulière à la sécurité et à la qualité, dans le code comme dans le dépannage.',
+    },
+    { title: 'Esprit d’équipe', text: 'Mon poste me l’a appris : on va plus loin à plusieurs, en partageant ce que l’on sait.' },
   ],
 }
 
@@ -76,8 +85,11 @@ export const vision = [
     title: 'Technologie',
     text: 'Développer des applications performantes en m’appuyant sur des technologies modernes et adaptées aux besoins réels.',
   },
-  { title: 'Innovation', text: 'Explorer les nouvelles tendances du numérique, comme l’IA.' },
-  { title: 'Impact', text: 'Créer des solutions numériques qui améliorent la vie des utilisateurs.' },
+  {
+    title: 'Innovation',
+    text: 'Explorer les nouvelles tendances du numérique, comme l’IA, et les mettre au service du travail de tous les jours.',
+  },
+  { title: 'Impact', text: 'Créer des solutions numériques qui améliorent concrètement le quotidien des utilisateurs.' },
 ]
 
 export interface JourneyItem {
@@ -88,6 +100,8 @@ export interface JourneyItem {
   place: string | null
   description: string
   current?: boolean
+  /** Lien interne optionnel (ex. '/projets/br') : le titre devient cliquable. */
+  link?: string
 }
 
 /** Du plus récent au plus ancien. */
@@ -102,12 +116,23 @@ export const journey: JourneyItem[] = [
       'Montée en compétences sur l’IA générative et le développement assisté par IA : Claude 101, Claude Code 101, capacités et limites de l’IA.',
   },
   {
+    date: 'depuis juin 2026',
+    type: 'Projet',
+    title: 'B&R · migration de postes Windows',
+    org: 'Outil interne',
+    place: null,
+    description:
+      'Conception et développement, seul, d’un logiciel qui transfère tout l’environnement d’un utilisateur vers son nouveau PC, en local ou par le réseau. Une cinquantaine de versions, de la v1.1 à la v3.5.',
+    link: '/projets/br',
+  },
+  {
     date: 'sept. 2025 — aujourd’hui',
     type: 'Poste',
     title: 'Gestionnaire IML',
     org: 'CPAM de la Somme',
     place: 'Amiens',
-    description: 'Poste au sein du service informatique de la Caisse Primaire d’Assurance Maladie de la Somme.',
+    description:
+      'Au sein du service informatique de la Caisse Primaire d’Assurance Maladie de la Somme : prise en charge des tickets et dépannage des agents, en équipe. Un poste au contact des utilisateurs, qui m’a énormément appris.',
     current: true,
   },
   {
@@ -126,6 +151,7 @@ export const journey: JourneyItem[] = [
     org: 'BTS SIO — Lycée Edouard Gand',
     place: 'Amiens',
     description: 'Plateforme web de mise en relation entre les étudiants du BTS SIO et les anciens diplômés.',
+    link: '/projets/sio-connect',
   },
   {
     date: 'oct. — nov. 2023',
@@ -182,6 +208,10 @@ export const journey: JourneyItem[] = [
 
 export const skills = [
   {
+    name: 'Support & dépannage',
+    text: 'Prise en charge des tickets, diagnostic et dépannage des agents au quotidien, en équipe avec le service informatique.',
+  },
+  {
     name: 'HTML / PHP',
     text: 'Bases du HTML et du PHP : structure de pages web (titres, paragraphes, liens, images, formulaires).',
   },
@@ -198,7 +228,10 @@ export const skills = [
     name: 'SQL',
     text: 'Création de tables, requêtes simples (SELECT, INSERT, UPDATE, DELETE), jointures simples.',
   },
-  { name: 'Python', text: 'Scripts simples, automatisation de petites tâches et manipulation de données.' },
+  {
+    name: 'Python',
+    text: 'Des scripts d’automatisation et de manipulation de données jusqu’à une application de bureau complète : B&R, avec une interface PyQt6.',
+  },
   {
     name: 'Cybersécurité',
     text: 'Bases de la sécurité informatique et du web, initiation au pentesting et à l’analyse de vulnérabilités, sensibilisation au RGPD.',
@@ -209,7 +242,7 @@ export const skills = [
   },
   {
     name: 'IA · Claude Code',
-    text: 'IA générative appliquée au développement avec Claude et Claude Code, en connaissant leurs capacités et leurs limites (certifié Claude Academy).',
+    text: 'L’IA générative au quotidien — programmation, réseau, aide au dépannage — avec Claude et Claude Code, en connaissant leurs capacités et leurs limites (certifié Claude Academy).',
   },
 ]
 
@@ -217,11 +250,34 @@ export const skillTags = {
   cyber: { title: 'Intérêts en cybersécurité', items: ['Pentesting', 'Sécurité Web', 'Analyse de vulnérabilités', 'Ethical Hacking'] },
   key: {
     title: 'Compétences clés',
-    items: ['Cybersécurité', 'Cisco Packet Tracer', 'HTML', 'CSS', 'PHP', 'SQL', 'C#', 'Python', 'IA / Claude Code'],
+    items: [
+      'Support utilisateurs',
+      'Travail en équipe',
+      'Cybersécurité',
+      'Cisco Packet Tracer',
+      'HTML',
+      'CSS',
+      'PHP',
+      'SQL',
+      'C#',
+      'Python',
+      'IA / Claude Code',
+    ],
   },
 }
 
-export const marquee = ['Cybersécurité', 'C#', 'Python', 'PHP', 'SQL', 'JavaScript', 'Réseaux', 'IA / Claude Code', 'HTML / CSS']
+export const marquee = [
+  'Support & dépannage',
+  'Cybersécurité',
+  'C#',
+  'Python',
+  'PHP',
+  'SQL',
+  'JavaScript',
+  'Réseaux',
+  'IA / Claude Code',
+  'HTML / CSS',
+]
 
 export interface Certification {
   title: string
@@ -277,6 +333,8 @@ export const certifications: Certification[] = [
 export const afterBts = {
   title: 'Et après le BTS SIO ?',
   subtitle: 'Les opportunités professionnelles qui s’offrent après le diplôme.',
+  /** Mon propre choix à la sortie du BTS, affiché sous le sous-titre. */
+  note: 'Pour ma part, à la sortie du BTS en 2025 : direction la vie active, au service informatique de la CPAM de la Somme.',
   groups: [
     {
       title: 'Poursuite d’études',

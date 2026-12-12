@@ -63,10 +63,10 @@ npm run preview    # sert dist/ → http://localhost:4173
 │   │   └── images.generated.json   manifeste des images (généré, ne pas éditer)
 │   ├── main.tsx             amorçage minimal : charge l'appli après la 1re peinture
 │   ├── boot.tsx             montage React
-│   ├── App.tsx              coque : préchargeur, curseur, en-tête, menu, transitions, contact
+│   ├── App.tsx              coque : préchargeur, en-tête, menu, transitions, contact
 │   ├── routes.tsx           vues et chargement à la demande
 │   ├── lib/                 routeur, scroll (Lenis), GSAP, hooks d'animation, intro, transition
-│   ├── components/          briques réutilisables (DistortImage, Picture, Cursor, Magnetic, Menu…)
+│   ├── components/          briques réutilisables (DistortImage, Picture, Magnetic, Menu…)
 │   ├── sections/            sections de l'accueil (Hero, Projects, About, Journey…)
 │   ├── pages/               Home, ProjectPage, VeillePage, NotFound
 │   ├── webgl/               shaders OGL : champ du hero, images à dissolution, fragments GLSL
@@ -83,7 +83,7 @@ Routes : `/` (accueil), `/projets/<slug>` (une page par projet), `/veille` (arti
 **Aucun composant à toucher.** Tout le texte est dans `src/data/`.
 
 - `src/data/content.ts` : identité, hero, manifeste, à propos, valeurs, vision, parcours, compétences, certifications, débouchés, veille, pied de page.
-- Dans les textes, `*mot*` s'affiche en italique éditorial (Bodoni). Exemple : `'Du Bac pro au service informatique de la *CPAM*.'`
+- Dans les textes, `*mot*` s'affiche en italique éditorial (Bodoni). Exemple : `'De l’école au *terrain*.'`
 - `null` signifie « information manquante » : elle est affichée « À préciser » ou masquée.
 
 ### Ajouter ou modifier un projet (30 secondes)
@@ -96,6 +96,7 @@ Routes : `/` (accueil), `/projets/<slug>` (une page par projet), `/veille` (arti
 {
   slug: 'mon-projet',                 // → URL /projets/mon-projet
   title: 'Mon projet',
+  kind: 'pro',                        // 'pro' (en poste) ou 'etudes' (BTS SIO) → groupe et étiquette
   year: '2026',
   category: 'Application web',
   context: 'Projet personnel',
@@ -112,7 +113,7 @@ Routes : `/` (accueil), `/projets/<slug>` (une page par projet), `/veille` (arti
 },
 ```
 
-La carte empilée de l'accueil, la page détaillée, la navigation « projet suivant » et le compteur sont générés automatiquement. Une clé d'image inexistante fait échouer `npm run build` : impossible de publier une image cassée.
+La carte empilée de l'accueil, la page détaillée, la navigation « projet suivant » et le compteur sont générés automatiquement. Sur l'accueil, les projets sont regroupés par `kind` : « En poste » puis « Pendant mes études » (libellés modifiables dans `projectKinds`, en haut du même fichier). Une clé d'image inexistante fait échouer `npm run build` : impossible de publier une image cassée.
 
 ### Ajouter le CV
 
@@ -130,11 +131,11 @@ Les liens du menu et du pied de page (« Télécharger », « Ouvrir le CV ») r
 3. **Champ de pixels WebGL** (moment « wow ») : bruit fBm à domaine déformé, tramé en Bayer 8×8 et rendu à 1 pixel de canvas par cellule, puis agrandi net. Le curseur agit comme une lentille qui allume les points en orange ; sur mobile, la lentille dérive seule.
 4. **Manifeste** : les mots s'allument au fil du scroll.
 5. **Titres** : révélation par lettres, mots ou lignes masqués, recalculée au redimensionnement.
-6. **Projets en cartes empilées** : chaque carte colle en haut de l'écran, la suivante glisse par-dessus, la précédente recule et s'assombrit.
+6. **Projets en cartes empilées**, en deux groupes (« En poste », « Pendant mes études ») : chaque carte colle en haut de l'écran, la suivante glisse par-dessus, la précédente recule et s'assombrit.
 7. **Images WebGL** : révélation par dissolution tramée et pixelisation qui se résout jusqu'à la netteté. Au survol : impulsion de pixels, onde autour du curseur, aberration chromatique, léger zoom. Au scroll : courbure proportionnelle à la vitesse.
 8. **Bandeaux défilants** : vitesse et sens suivent le scroll, inclinaison selon la vitesse.
 9. **Portrait** tramé en deux couleurs, qui passe en haute résolution au survol ou via un bouton accessible ; révélation clip-path + parallaxe.
-10. **Micro-interactions** : curseur personnalisé (point + anneau en mode différence, disque « Voir / Lire / Agrandir »), boutons et liens magnétiques, pilules à remplissage, libellés qui roulent, soulignements dessinés, balayage orange sur les compétences, barre d'accent sur le parcours.
+10. **Micro-interactions** : curseur du système conservé (main sur les liens et boutons, loupe sur la galerie), boutons et liens magnétiques, pilules à remplissage, libellés qui roulent, soulignements dessinés, balayage orange sur les compétences, barre d'accent sur le parcours.
 11. **Menu plein écran** : rideau clip-path, liens XXL en cascade, atténuation des voisins au survol.
 12. **Transitions de vues** : rideau orange puis encre avec le titre de la destination ; scroll restauré au retour arrière.
 13. **En-tête** qui se cache en descendant et revient en remontant ; **pied de page** révélé par en dessous (desktop).
@@ -151,7 +152,7 @@ Toutes les animations utilisent `transform` et `opacity`, à une exception assum
 - Changements de page annoncés aux lecteurs d'écran (région `aria-live`), focus replacé sur le contenu.
 - Textes découpés par SplitText restitués d'un bloc (`aria-label` sur les titres).
 - Textes alternatifs décrivant réellement chaque capture d'écran.
-- **`prefers-reduced-motion`** : pas de préchargeur, de smooth scroll, de curseur ni d'animation ; champ WebGL figé sur une image ; tout le contenu visible immédiatement.
+- **`prefers-reduced-motion`** : pas de préchargeur, de smooth scroll ni d'animation ; champ WebGL figé sur une image ; tout le contenu visible immédiatement.
 
 ### Performance
 

@@ -21,6 +21,10 @@ export function AfterBts() {
             <p data-reveal="up" className="t-lead mt-6 max-w-[44ch] text-ink/85">
               {afterBts.subtitle}
             </p>
+            <p data-reveal="up" className="t-label mt-6 flex max-w-[60ch] gap-3 leading-relaxed">
+              <span className="status-dot" aria-hidden="true" />
+              <span>{afterBts.note}</span>
+            </p>
           </div>
         </div>
 

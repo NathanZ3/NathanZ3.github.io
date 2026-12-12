@@ -97,11 +97,11 @@ export function About() {
 
         <div className="md:col-span-12">
           <h3 className="t-label text-mute-paper">Mes valeurs</h3>
-          <ul data-reveal="stagger" className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-3">
+          <ul data-reveal="stagger" className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {about.values.map((value, i) => (
               <li key={value.title} className="border-t border-ink/20 pt-5">
                 <p className="t-label text-mute-paper">{pad(i + 1)}</p>
-                <p className="t-display t-lg mt-3">{value.title}</p>
+                <p className="t-display mt-3 text-[clamp(2.25rem,3.6vw,3.75rem)]">{value.title}</p>
                 <p className="mt-4 max-w-[34ch] text-ink/85">{value.text}</p>
               </li>
             ))}

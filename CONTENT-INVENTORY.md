@@ -38,7 +38,7 @@ Règle suivie : le nouveau site est un **sur-ensemble** de l'ancien. Rien n'a é
 | --- | --- | --- |
 | Titre « Portfolio » | `hero.title` → « (Portfolio) » à côté du nom | Repris |
 | « Trichet Nathan » | `site.firstName` / `site.lastName` → titre XXL « Nathan / Trichet » | Repris (ordre prénom-nom) |
-| « Diplômé BTS SIO option SLAM \| Passionné par les nouvelles technologies et la cybersécurité » | `hero.tagline` | Reformulé (une phrase) |
+| « Diplômé BTS SIO option SLAM \| Passionné par les nouvelles technologies et la cybersécurité » | `hero.tagline` | Reformulé (une phrase, « et l'IA » ajouté en décembre 2026) |
 | Statut « Gestionnaire IML · Service informatique de la CPAM de la Somme » | `hero.status` (avec point orange animé) | Repris |
 | CTA « Entrez dans mon univers » | `hero.cta` (bouton rond magnétique → projets) | Repris |
 
@@ -46,11 +46,11 @@ Règle suivie : le nouveau site est un **sur-ensemble** de l'ancien. Rien n'a é
 
 | Info trouvée | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| Citation « Diplômé d'un BTS SIO, je travaille depuis septembre 2025… cybersécurité et en intelligence artificielle. » | `manifesto` (section 01 « Manifeste », mots qui s'allument au scroll) | Repris (ponctuation) |
-| 5 paragraphes (intérêt précoce / Bac pro → BTS SIO 2025 Lycée Edouard Gand ; métier actuel ; langages C#, Python, HTML, CSS, JavaScript, PHP ; cybersécurité & pentesting ; objectif) | `about.paragraphs[0..4]` | Reformulé (même contenu, phrases resserrées) |
-| Valeurs Curiosité 🔍 / Adaptabilité 🛠️ / Rigueur 🔒 + textes | `about.values` (« Mes valeurs », numérotées 01-03) | Repris (émojis remplacés par la numérotation) |
+| Citation « Diplômé d'un BTS SIO, je travaille depuis septembre 2025… cybersécurité et en intelligence artificielle. » | `manifesto` (section 01 « Manifeste », mots qui s'allument au scroll) | Repris, complété en décembre 2026 (contact avec les agents, travail en équipe) |
+| 5 paragraphes (intérêt précoce / Bac pro → BTS SIO 2025 Lycée Edouard Gand ; métier actuel ; langages C#, Python, HTML, CSS, JavaScript, PHP ; cybersécurité & pentesting ; objectif) | `about.paragraphs[0..5]` | Réécrit en décembre 2026 à la demande de Nathan (voir section 15) : toutes ces informations sont conservées (intérêt précoce et parcours → `[4]`, métier → `[0]`, langages → `[4]`, pentesting et objectif → `[5]`) |
+| Valeurs Curiosité 🔍 / Adaptabilité 🛠️ / Rigueur 🔒 + textes | `about.values` (« Mes valeurs », numérotées 01-04) | Repris (émojis remplacés par la numérotation ; textes prolongés, sens conservé) |
 | Intérêts en cybersécurité : Pentesting, Sécurité Web, Analyse de vulnérabilités, Ethical Hacking | `skillTags.cyber` (section Compétences) | Repris |
-| Compétences clés : Cybersécurité, Cisco Packet Tracer, HTML, CSS, PHP, SQL, C#, Python, IA / Claude Code | `skillTags.key` (section Compétences) + bandeau `marquee` | Repris |
+| Compétences clés : Cybersécurité, Cisco Packet Tracer, HTML, CSS, PHP, SQL, C#, Python, IA / Claude Code | `skillTags.key` (section Compétences) + bandeau `marquee` | Repris (+ « Support utilisateurs », « Travail en équipe » et « Support & dépannage » ajoutés, voir section 15) |
 | En bref : 💼 Gestionnaire IML · CPAM de la Somme ; 🎓 BTS SIO SLAM (2025) ; 📍 Amiens, France ; 🗣️ Français (natif) · Anglais (B1) ; 🎮 Jeux vidéo · 🔐 Cybersécurité · 🎵 Musique | `about.facts` (Poste, Diplôme, Basé à, Langues, Hors écran) | Repris (libellés texte à la place des émojis) |
 | Photo `images/profile.jpg` | — | Non repris : c'est un **avatar générique gris** (placeholder), pas une photo. Remplacé par la vraie photo extraite du CV PDF, recadrée en buste → `assets/originals/portrait/nathan-source.jpg` → `public/images/portrait/` (version tramée + couleur) |
 
@@ -64,16 +64,16 @@ Règle suivie : le nouveau site est un **sur-ensemble** de l'ancien. Rien n'a é
 
 | Info trouvée | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| 🎓 Bac pro Systèmes Numériques, sept. 2020 – juin 2023, Lycée professionnel Saint Charles (Chauny), option RISC, mention assez bien | `journey[8]` | Repris |
-| 🔧 Stage montage & réparation PC, janv. – fév. 2022, Discount Micro 02 (Soissons) | `journey[7]` (+ « 4 semaines », précisé dans le CV PDF) | Repris + complété |
-| 🛒 Stage création de site web, mars – avr. 2023, 3AMC (Crécy-au-Mont), WordPress | `journey[6]` | Repris |
-| 🖥️ BTS SIO option SLAM · Diplômé, sept. 2023 – juin 2025, Lycée Edouard Gand (Amiens) | `journey[5]` (+ développement du sigle SLAM) | Repris |
-| Stage courant basse tension, oct. – nov. 2023, EPSMD de Prémontré, PTI | `journey[4]` | Repris |
-| 🔗 Projet SIO Connect, 2024 | `journey[3]` (+ page `/projets/sio-connect`) | Repris |
-| 🌐 Stage sites web Harmonie, mai – juin 2024, Harmonie Beauté & gîtes Harmonie (Amiens) | `journey[2]` | Repris |
-| 🏥 Gestionnaire IML, sept. 2025 – aujourd'hui, CPAM de la Somme (Amiens) | `journey[1]` (badge « En poste ») | Repris |
+| 🎓 Bac pro Systèmes Numériques, sept. 2020 – juin 2023, Lycée professionnel Saint Charles (Chauny), option RISC, mention assez bien | `journey[9]` | Repris |
+| 🔧 Stage montage & réparation PC, janv. – fév. 2022, Discount Micro 02 (Soissons) | `journey[8]` (+ « 4 semaines », précisé dans le CV PDF) | Repris + complété |
+| 🛒 Stage création de site web, mars – avr. 2023, 3AMC (Crécy-au-Mont), WordPress | `journey[7]` | Repris |
+| 🖥️ BTS SIO option SLAM · Diplômé, sept. 2023 – juin 2025, Lycée Edouard Gand (Amiens) | `journey[6]` (+ développement du sigle SLAM) | Repris |
+| Stage courant basse tension, oct. – nov. 2023, EPSMD de Prémontré, PTI | `journey[5]` | Repris |
+| 🔗 Projet SIO Connect, 2024 | `journey[4]` (+ page `/projets/sio-connect`) | Repris |
+| 🌐 Stage sites web Harmonie, mai – juin 2024, Harmonie Beauté & gîtes Harmonie (Amiens) | `journey[3]` | Repris |
+| 🏥 Gestionnaire IML, sept. 2025 – aujourd'hui, CPAM de la Somme (Amiens) | `journey[2]` (badge « En poste ») | Repris |
 | 🤖 Formation IA · Claude Academy, sept. 2026 | `journey[0]` | Repris |
-| Brevet des collèges 2015, Collège Léon Droussent (Coucy-le-Château) — **présent uniquement dans le CV PDF** | `journey[9]` | Ajouté depuis le PDF |
+| Brevet des collèges 2015, Collège Léon Droussent (Coucy-le-Château) — **présent uniquement dans le CV PDF** | `journey[10]` | Ajouté depuis le PDF |
 
 L'ordre est désormais antéchronologique (le plus récent en haut).
 
@@ -112,7 +112,7 @@ Toutes les données projets sont dans `src/data/projects.ts` (une entrée par pr
 
 | Info trouvée | Où elle vit maintenant | Statut |
 | --- | --- | --- |
-| HTML/PHP, CSS, JavaScript, C#, SQL, Python, Cybersécurité, Réseaux · Cisco Packet Tracer, IA · Claude Code (9 cartes + descriptions) | `skills` (section 05, liste typographique numérotée) | Reformulé (descriptions raccourcies, informations conservées). C# : « applications console » + « WinForms » (attesté par le projet SIO Shop) |
+| HTML/PHP, CSS, JavaScript, C#, SQL, Python, Cybersécurité, Réseaux · Cisco Packet Tracer, IA · Claude Code (9 cartes + descriptions) | `skills` (section 05, liste typographique numérotée) | Reformulé (descriptions raccourcies, informations conservées). C# : « applications console » + « WinForms » (attesté par le projet SIO Shop). Depuis décembre 2026 : carte « Support & dépannage » ajoutée en tête, Python et IA complétés (voir section 15) |
 
 ## 9. Certifications — `_legacy/index.html` + `_legacy/certifications.html` (doublon)
 
@@ -198,3 +198,19 @@ Absents de l'ancien site, ajoutés à la demande de Nathan.
 | Pile technique : Python 3.13, PyQt6, PyInstaller (`requirements.txt`) ; ~26 000 lignes de Python (`BR.py`, `br/`, `ui/`), 58 scripts de test (`tests/`), 73 commits d'un seul auteur | `stack`, `team`, section « Comment je l'ai construit » | Ajouté (chiffres comptés dans le dépôt) |
 | Liens de téléchargement ou de code source | — | **Volontairement absents** : logiciel privé, non distribué. `links.note` affiche « Logiciel privé, à usage interne : ni code source ni téléchargement publics » |
 | Captures d'écran | `assets/originals/projects/br/` (cover + 01-03) | Réalisées depuis le code source de B&R sans lancer aucune opération, avec des **données fictives** (poste « POSTE-DEMO », utilisateur « alice »). Le format interne des noms de postes est masqué (« NOM-DU-POSTE ») ; les noms de dossiers métier internes ne figurent ni dans les textes ni dans les images |
+| B&R dans le parcours (`depuis juin 2026`, « Outil interne ») | `journey[1]`, titre cliquable vers `/projets/br` (nouveau champ `link`, aussi posé sur SIO Connect) | Ajouté |
+
+### Décembre 2026 — projets d'études, texte « À propos », curseur
+
+Demandé par Nathan : faire apparaître clairement que SIO Connect, France Mobilier et SIO Shop sont des projets d'études, réécrire « À propos » sans rien inventer (contact avec les agents, travail en équipe, usage de l'IA), et revenir au curseur du système.
+
+| Info (source : Nathan, décembre 2026) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| SIO Connect, France Mobilier, SIO Shop = projets réalisés pendant le BTS SIO, avant le premier poste | `kind: 'etudes'` dans `projects.ts` ; libellés dans `projectKinds` → groupe « B — Pendant mes études » sur l'accueil, étiquette « Projet d'études » sur chaque carte et chaque page projet | Ajouté |
+| B&R = projet réalisé en poste | `kind: 'pro'` → groupe « A — En poste », étiquette « Projet professionnel » | Ajouté |
+| Au contact des agents : prise en charge des tickets, dépannage | `about.paragraphs[0]`, `about.facts` (« Au quotidien »), `manifesto`, `journey[2]`, `skills[0]` (« Support & dépannage »), `skillTags.key`, `marquee` | Ajouté |
+| A beaucoup appris, notamment à travailler en équipe | `about.paragraphs[1]`, `about.values[3]` (« Esprit d'équipe »), `journey[2]` | Ajouté. « Écouter un besoin, expliquer simplement » : formulation déduite du contact avec les agents, à valider par Nathan |
+| Utilise beaucoup l'IA : programmation, réseau, dépannage des agents | `about.paragraphs[2]`, `skills` (IA · Claude Code), `about.values[0]`, `vision[1]` | Ajouté |
+| Après le BTS : entrée directe dans la vie active (BTS juin 2025, poste septembre 2025) | `afterBts.note` (section Débouchés) | Ajouté |
+| Ancien titre « Du Bac pro au service informatique de la *CPAM*. » | `about.title` → « De l'école au *terrain*. » | Remplacé (le poste à la CPAM reste dans le premier paragraphe) |
+| Curseur personnalisé (point, anneau, disque « Voir / Lire / Agrandir / Suivant ») | — | **Retiré** : curseur du système partout, main sur les liens et boutons, loupe sur les images de galerie |
