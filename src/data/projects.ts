@@ -28,9 +28,34 @@ export interface ProjectSection {
   paragraphs: string[]
 }
 
+/** 'pro' = réalisé une fois en poste ; 'etudes' = projet d'études (BTS SIO). */
+export type ProjectKind = 'pro' | 'etudes'
+
+/**
+ * Les deux familles de projets : la page d'accueil les présente en deux groupes
+ * (dans cet ordre), et chaque carte / page projet affiche l'étiquette `badge`.
+ */
+export const projectKinds: Record<ProjectKind, { badge: string; title: string; period: string; intro: string }> = {
+  pro: {
+    badge: 'Projet professionnel',
+    title: 'En poste',
+    period: 'Depuis 2025',
+    intro: 'Des outils conçus pour un usage réel : de vrais besoins, de vrais utilisateurs et une exigence de fiabilité.',
+  },
+  etudes: {
+    badge: 'Projet d’études',
+    title: 'Pendant mes études',
+    period: 'BTS SIO · 2023 — 2025',
+    intro:
+      'Réalisés dans le cadre de mon BTS SIO, avant mon premier poste. Ils posent mes bases… et montrent le chemin parcouru depuis.',
+  },
+}
+
 export interface Project {
   slug: string
   title: string
+  /** Famille du projet : 'pro' ou 'etudes' (voir projectKinds). */
+  kind: ProjectKind
   year: string
   /** Type de projet, affiché en étiquette. */
   category: string
@@ -65,6 +90,7 @@ export const projects: Project[] = [
   {
     slug: 'br',
     title: 'B&R',
+    kind: 'pro',
     year: '2026',
     category: 'Logiciel Windows (Python)',
     context: 'Outil interne — Pôle Maintenance',
@@ -142,6 +168,7 @@ export const projects: Project[] = [
   {
     slug: 'sio-connect',
     title: 'SIO Connect',
+    kind: 'etudes',
     year: '2024',
     category: 'Développement web',
     context: 'Projet BTS SIO — Lycée Edouard Gand',
@@ -197,6 +224,7 @@ export const projects: Project[] = [
   {
     slug: 'france-mobilier',
     title: 'France Mobilier',
+    kind: 'etudes',
     year: '2025',
     category: 'Site web MVC',
     context: 'Projet académique — BTS SIO',
@@ -247,6 +275,7 @@ export const projects: Project[] = [
   {
     slug: 'sio-shop',
     title: 'SIO Shop',
+    kind: 'etudes',
     year: '2025',
     category: 'Application WinForms C#',
     context: 'Devoir en classe — BTS SIO',

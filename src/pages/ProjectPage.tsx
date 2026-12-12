@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { getProject, projects, type Project } from '../data/projects'
+import { getProject, projectKinds, projects, type Project } from '../data/projects'
 import { pad } from '../lib/env'
 import { Link } from '../lib/router'
 import { useDocumentMeta, usePageIntro, useScrollAnimations } from '../lib/hooks'
@@ -16,6 +16,7 @@ function ProjectView({ project }: { project: Project }) {
   const [lightbox, setLightbox] = useState<number | null>(null)
   const index = projects.indexOf(project)
   const next = projects[(index + 1) % projects.length]
+  const kind = projectKinds[project.kind]
 
   useDocumentMeta(`${project.title} — Projet · Nathan Trichet`, project.summary)
   usePageIntro(root)
@@ -45,7 +46,12 @@ function ProjectView({ project }: { project: Project }) {
           </span>
         </div>
 
-        <h1 data-intro-chars className="t-display t-xxl mt-[8vh]">
+        <p className="t-label mt-[8vh] flex flex-wrap items-center gap-x-4 gap-y-2" data-intro-fade>
+          <span className={`chip ${project.kind === 'etudes' ? 'border-accent text-accent' : ''}`}>{kind.badge}</span>
+          <span className="text-mute-ink">{kind.period}</span>
+        </p>
+
+        <h1 data-intro-chars className="t-display t-xxl mt-6">
           {project.title}
         </h1>
 
@@ -177,9 +183,7 @@ function ProjectView({ project }: { project: Project }) {
                   <button
                     type="button"
                     onClick={() => setLightbox(i)}
-                    data-cursor="view"
-                    data-cursor-label="Agrandir"
-                    className="group block w-full bg-ink-2 focus-visible:outline-offset-[-4px]"
+                    className="group block w-full cursor-zoom-in bg-ink-2 focus-visible:outline-offset-[-4px]"
                   >
                     <span className="sr-only">Agrandir l’image : </span>
                     <Picture
@@ -204,8 +208,6 @@ function ProjectView({ project }: { project: Project }) {
         <Link
           to={`/projets/${next.slug}`}
           label={next.title}
-          data-cursor="view"
-          data-cursor-label="Suivant"
           className="gutter group block py-[12vh]"
         >
           <p className="t-label text-mute-ink">
