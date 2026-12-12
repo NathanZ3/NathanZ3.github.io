@@ -228,3 +228,19 @@ Demandé par Nathan : ajouter en projet professionnel la maquette HTML du dossie
 | Projet individuel ; réalisé avec l'aide de Claude Code (dossier `travail/.claude/`) | `team`, section « Comment je l'ai construite » | Ajouté, **à valider par Nathan** |
 | Captures d'écran | `assets/originals/projects/portail-maintenance/` (cover + 01-03) | Réalisées sur une copie de la maquette remplie de **données fictives** (noms inventés, adresses `@exemple.fr`, numéros « INV-26-001 », « ECR-26-001 »). Le préfixe d'inventaire et le format de nom de poste suggérés dans les formulaires de la maquette n'apparaissent ni dans les textes ni dans les images |
 | Intro du groupe « En poste » : « de vrais utilisateurs » | `projectKinds.pro.intro` → « Nés de besoins réels rencontrés en poste… » | Reformulé : une maquette n'a pas d'utilisateurs réels |
+
+### Décembre 2026 — ImprADistance
+
+Demandé par Nathan : ajouter en projet professionnel l'application du dossier local `imprdistant`, « un projet fait vite fait, il n'y a pas longtemps, pour le boulot ».
+
+| Info trouvée (source) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| **ImprADistance**, application WPF (.NET 10) qui installe ou retire à distance les imprimantes (serveur d'impression et IP) d'un poste, par des tâches planifiées temporaires (`README.md` du projet, version 2.0.0 dans `ImprADistance.csproj`) | entrée `impradistance` de `src/data/projects.ts` (`kind: 'pro'`) → carte d'accueil + page `/projets/impradistance` | Ajouté, rédigé à partir du README et du code |
+| Fonctionnalités F1 à F35 (connexion au poste, états par imprimante, installation et retrait, imprimantes IP SNMP/IPP, page de test, file d'attente et purge, activité, compte administrateur, thèmes) | `description`, `features`, sections « Ce qu'il fait », « Fiable et prudent » | Ajouté |
+| Mesures (démarrage ~520 ms, animations 4,2 ms par image en médiane, listes virtualisées), logo 3D en caractères, design system de la v2 | section « Une interface soignée » | Ajouté |
+| Pile : C#, WPF .NET 10, MVVM, xUnit ; ~14 000 lignes (C# et XAML de `Source/`) ; 203 tests sur un faux poste | `stack`, section « Comment je l'ai construit » | Ajouté (lignes comptées dans le dépôt) |
+| Chronologie : v1.0.0 compilée le 27/11/2026, audit puis v1.5.0, v2.0.0 le 02/12/2026 ; les 15 commits portent « Co-Authored-By: Claude » | `role` (« de la v1.0 à la v2.0 en une semaine »), section « Comment je l'ai construit » (« avec Claude Code ») | Ajouté |
+| Projet fait par Nathan (sa demande) | `team: 'Projet individuel'` | Ajouté |
+| Captures d'écran | `assets/originals/projects/impradistance/` (cover + 01-05) | Réalisées avec l'outil `--capture` du projet, sur une **copie** du code branchée sur le faux poste et le faux serveur des tests : aucun accès réseau, aucune donnée réelle. Le domaine, le nom du serveur d'impression et le format des noms de postes ont été remplacés (« DEMO », « srv-impression », « PC-DEMO-042 »). Les captures du dépôt (`docs/images/`), qui les montrent, ne sont **pas** reprises |
+| Serveur d'impression par défaut, domaine, compte de l'auteur, PKI, consignes de sécurité (EDR, SOC), clés de stratégie de groupe | — | **Volontairement absents** du site |
+| Liens de téléchargement ou de code source | — | Absents : `links.note` « Logiciel interne, non distribué : ni code source ni téléchargement publics » |

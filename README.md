@@ -238,4 +238,4 @@ Le contact passe uniquement par l'e-mail, déjà public sur l'ancien site.
 ## Crédits
 
 - Polices sous licence SIL Open Font License : Archivo (Omnibus-Type), Bodoni Moda (indestructible type*), Martian Mono (Evil Martians).
-- Captures d'écran et illustrations des projets d'études : reprises de l'ancien portfolio. Captures de B&R et du Portail Maintenance : réalisées pour ce site, avec des données fictives.
+- Captures d'écran et illustrations des projets d'études : reprises de l'ancien portfolio. Captures de B&R, d'ImprADistance et du Portail Maintenance : réalisées pour ce site, avec des données fictives.

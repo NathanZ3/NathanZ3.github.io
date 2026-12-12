@@ -166,6 +166,98 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'impradistance',
+    title: 'ImprADistance',
+    kind: 'pro',
+    year: '2026',
+    category: 'Application Windows (C# / WPF)',
+    context: 'Outil interne — service informatique',
+    team: 'Projet individuel',
+    role: 'Conception, développement et tests, de la v1.0 à la v2.0 en une semaine',
+    summary:
+      'Une application pour les techniciens : installer, retirer et dépanner à distance les imprimantes d’un poste — sans prendre la main sur la session de l’agent ni se déplacer.',
+    description: [
+      'Le technicien saisit le nom ou l’adresse IP d’un poste : ImprADistance vérifie qu’il est joignable et qu’on y a les droits, puis affiche la session ouverte et l’état de chaque imprimante du serveur d’impression — installée pour le poste, visible dans la session de l’agent, ou non.',
+      'Il coche les imprimantes voulues et les installe ou les retire en une fois. Les commandes s’exécutent sur le poste lui-même, avec son compte système, par des tâches planifiées temporaires.',
+      'L’outil sert aussi au dépannage : imprimantes réseau ajoutées par leur adresse IP, page de test, lecture et purge de la file d’attente du poste.',
+    ],
+    sections: [
+      {
+        title: 'Ce qu’il fait',
+        paragraphs: [
+          'Les imprimantes du serveur s’installent pour tous les profils du poste, avec connexion automatique à l’ouverture de session et, en option, ajout immédiat dans la session ouverte, sans redémarrage. Le retrait suit le même chemin.',
+          'Pour une imprimante réseau, il suffit de saisir son adresse : le modèle est détecté (SNMP, IPP), un nom et un pilote compatible sont proposés.',
+          'Côté diagnostic : la page de test part de la session de l’agent (en impression sécurisée, il peut la libérer à l’imprimante), et la file d’attente du poste se lit puis se purge, spouleur redémarré compris.',
+        ],
+      },
+      {
+        title: 'Fiable et prudent',
+        paragraphs: [
+          'Chaque opération suit le même déroulé : un récapitulatif à confirmer, les étapes qui se cochent une à une, puis un bilan. Une opération en cours peut être annulée (ce qui est déjà fait sur le poste le reste), chaque appel réseau a un délai maximal, et l’activité se copie en un clic pour un ticket.',
+          'L’outil ne contacte que les serveurs d’impression autorisés et refuse les pilotes qui s’installeraient sans contrôle de signature. Le compte administrateur passe par runas /netonly, avec trois essais au plus pour ne pas verrouiller le compte, et le service « Registre à distance » du poste quitté est remis dans son état d’origine.',
+        ],
+      },
+      {
+        title: 'Une interface soignée',
+        paragraphs: [
+          'La version 2 a été entièrement redessinée sur un design system maison (jetons, composants, animations), avec un thème clair et un thème sombre. La logique métier, elle, n’a pas bougé : l’inventaire des 35 fonctionnalités a été revérifié après la refonte.',
+          'Les performances sont mesurées : fenêtre affichée en un peu plus d’une demi-seconde, animations à environ 4 ms par image, listes virtualisées. Le logo de l’accueil est une tuile en 3D dessinée en caractères, qu’on fait tourner en la glissant.',
+        ],
+      },
+      {
+        title: 'Comment je l’ai construit',
+        paragraphs: [
+          'En C# avec WPF (.NET 10) et une architecture MVVM, avec Claude Code. Environ 14 000 lignes de code, et plus de 200 tests xUnit qui tournent sur un faux poste : aucun accès réseau, aucun registre distant.',
+          'De la v1.0 à la v2.0 en une semaine, fin 2026, avec un audit de fiabilité entre les deux : délais bornés, annulation de toute opération, code rendu testable.',
+        ],
+      },
+    ],
+    features: [
+      'Connexion à un poste par nom ou adresse IP, avec contrôle des droits',
+      'État de chaque imprimante : pour le poste et dans la session ouverte',
+      'Installation et retrait en lot, pour tous les profils du poste',
+      'Ajout immédiat dans la session de l’agent, sans redémarrage',
+      'Imprimantes IP : détection du modèle (SNMP, IPP) et du pilote',
+      'Page de test envoyée depuis la session de l’agent',
+      'Lecture et purge de la file d’attente du poste',
+      'Déroulé étape par étape, annulation, bilan',
+      'Activité filtrable, copiable pour un ticket, fichier journal',
+      'Thèmes clair et sombre, clavier et accessibilité',
+    ],
+    stack: ['C#', '.NET 10', 'WPF (MVVM)', 'xUnit', 'PowerShell', 'SNMP / IPP', 'Git'],
+    cover: {
+      src: 'projects/impradistance/cover',
+      alt: 'ImprADistance en thème sombre, écran Imprimantes uniFLOW : liste du serveur, état pour le poste et dans la session ouverte, deux imprimantes sélectionnées (données de démonstration)',
+    },
+    gallery: [
+      {
+        src: 'projects/impradistance/01',
+        alt: 'Accueil d’ImprADistance en thème sombre : logo 3D en caractères, champ « Équiper un poste » et postes récents (données de démonstration)',
+      },
+      {
+        src: 'projects/impradistance/02',
+        alt: 'Vue d’un poste connecté : raccourcis, état du poste (réseau, session ouverte, droits, imprimantes) et options d’installation (données de démonstration)',
+      },
+      {
+        src: 'projects/impradistance/03',
+        alt: 'Installation en cours : feuille de déroulé avec les étapes cochées une à une et barre de progression (données de démonstration)',
+      },
+      {
+        src: 'projects/impradistance/04',
+        alt: 'Écran Imprimantes IP : imprimante détectée par SNMP avec nom et pilote proposés, liste des imprimantes IP du poste (données de démonstration)',
+      },
+      {
+        src: 'projects/impradistance/05',
+        alt: 'Écran File d’attente : documents en attente sur le poste, fichiers du spouleur et bouton de purge (données de démonstration)',
+      },
+    ],
+    links: {
+      live: null,
+      source: null,
+      note: 'Logiciel interne, non distribué : ni code source ni téléchargement publics.',
+    },
+  },
+  {
     slug: 'portail-maintenance',
     title: 'Portail Maintenance',
     kind: 'pro',
