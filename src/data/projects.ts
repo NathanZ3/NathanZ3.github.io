@@ -56,10 +56,89 @@ export interface Project {
     /** Code source (null = non publié). */
     source: string | null
     sourceLabel?: string
+    /** Mention affichée à la place des liens (ex. logiciel privé, non distribué). */
+    note?: string
   }
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'br',
+    title: 'B&R',
+    year: '2026',
+    category: 'Logiciel Windows (Python)',
+    context: 'Outil interne — Pôle Maintenance',
+    team: 'Projet individuel',
+    role: 'Conception, développement, tests et évolutions, de la v1.1 à la v3.5',
+    summary:
+      'Un logiciel de migration de postes Windows : il emporte tout l’environnement d’un utilisateur — fichiers, navigateurs, Outlook, imprimantes, réglages — sur un SSD externe et le restaure sur son nouveau PC, en local ou par le réseau.',
+    description: [
+      'Changer le PC d’un utilisateur, c’est d’habitude une longue liste de gestes à la main : recopier ses dossiers, retrouver ses favoris et ses mots de passe, rattacher ses archives Outlook, remettre ses lecteurs réseau, ses imprimantes, son fond d’écran… B&R fait tout cela en une seule opération.',
+      'Le technicien branche le SSD qui porte à la fois le logiciel et les sauvegardes, exporte le profil depuis l’ancien poste, puis l’importe sur le nouveau. Si l’ancien PC est en panne, B&R lit directement son disque branché en USB ; si le poste est à distance, il récupère ses données par le réseau, sans se déplacer.',
+      'Résultat : un changement de poste bien plus rapide, et surtout fiable. L’utilisateur retrouve son environnement de travail, et tout élément qui n’a pas pu être copié est signalé noir sur blanc.',
+    ],
+    sections: [
+      {
+        title: 'Pourquoi c’est rapide',
+        paragraphs: [
+          'Les fichiers déjà à jour (même taille, même date) ne sont pas recopiés : relancer une sauvegarde ne transfère que ce qui a changé.',
+          'Sur le réseau, la copie se fait en plusieurs flux parallèles. L’interface reste fluide même pendant la copie de dizaines de milliers de fichiers, avec des compteurs et un journal qui avancent en direct.',
+          'Aucune installation : B&R tourne directement depuis le SSD, et rien n’est installé sur le poste distant.',
+        ],
+      },
+      {
+        title: 'Pourquoi c’est stable',
+        paragraphs: [
+          'Pas de « faux OK » : chaque échec est compté, expliqué et journalisé. Une copie interrompue (SSD débranché, poste qui quitte le réseau, disque plein) s’arrête proprement, et la sauvegarde est marquée « incomplète » au lieu d’être annoncée réussie.',
+          'Les données sont protégées à chaque étape : l’export distant ne modifie jamais le poste récupéré, aucun mot de passe n’est demandé ni conservé, les clés de chiffrement sont ajoutées à celles du nouveau poste sans jamais les remplacer, et le logiciel prévient si le SSD n’est pas chiffré par BitLocker.',
+          'Un journal détaillé de chaque opération et un historique des migrations permettent de savoir exactement ce qui a été fait, sur quel poste et quand.',
+        ],
+      },
+      {
+        title: 'Comment je l’ai construit',
+        paragraphs: [
+          'Développé seul en Python, avec une interface PyQt6, et compilé en exécutable Windows avec PyInstaller. Tout ce qui touche au système (registre, chiffrement DPAPI, réseau, outils Windows) passe par la bibliothèque standard, sans dépendance supplémentaire.',
+          'Le projet a démarré en juin 2026 sous le nom Hermes, est devenu Migralis puis B&R, et compte aujourd’hui une cinquantaine de versions et environ 26 000 lignes de Python. En grandissant, le fichier unique du départ a été découpé en modules (interface, moteurs de copie, registre, journaux…), couvert par près de 60 scripts de test et passé au crible d’audits de code (sécurité, robustesse, concurrence) menés avec Claude Code.',
+        ],
+      },
+    ],
+    features: [
+      'Exportation et importation du profil complet d’un utilisateur',
+      'Récupération depuis le disque d’un PC en panne, branché en USB',
+      'Export et import à distance par le réseau, sans se déplacer',
+      'Sélection distante : ne copier que les dossiers choisis d’un poste',
+      'Firefox et Edge : favoris et mots de passe',
+      'Outlook : archives .pst rattachées automatiquement, modèles et dictionnaire Office',
+      'Lecteurs réseau, imprimantes (dont celle par défaut) et profils Wi-Fi',
+      'Fond d’écran, clavier, épingles, accès rapide, Sticky Notes et OneNote',
+      'Gestion des sauvegardes : recherche, restauration à la carte, suppression',
+      'Bilan détaillé, journal de chaque opération et historique des migrations',
+    ],
+    stack: ['Python 3.13', 'PyQt6', 'PyInstaller', 'API Windows (ctypes, winreg)', 'PowerShell', 'Git'],
+    cover: {
+      src: 'projects/br/cover',
+      alt: 'Interface de B&R, page Exportation : choix du disque source et de l’utilisateur à sauvegarder, compteurs et journal (données de démonstration)',
+    },
+    gallery: [
+      {
+        src: 'projects/br/01',
+        alt: 'Page Importation de B&R : choix de la sauvegarde à restaurer et de l’utilisateur destination (données de démonstration)',
+      },
+      {
+        src: 'projects/br/02',
+        alt: 'Page Export distant de B&R : saisie du nom du poste et vérification de son accessibilité, sans mot de passe',
+      },
+      {
+        src: 'projects/br/03',
+        alt: 'Fenêtre Gestion des sauvegardes de B&R : recherche, ouverture du dossier, restauration à la carte et suppression (données de démonstration)',
+      },
+    ],
+    links: {
+      live: null,
+      source: null,
+      note: 'Logiciel privé, à usage interne : ni code source ni téléchargement publics.',
+    },
+  },
   {
     slug: 'sio-connect',
     title: 'SIO Connect',

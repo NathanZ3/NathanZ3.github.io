@@ -130,7 +130,7 @@ function ProjectView({ project }: { project: Project }) {
 
           <section className="grid gap-6 md:grid-cols-12">
             <SectionLabel index={nextBlock()} className="text-mute-paper md:col-span-3">
-              Technologies & liens
+              {project.links.source || project.links.live ? 'Technologies & liens' : 'Technologies & diffusion'}
             </SectionLabel>
             <div className="md:col-span-8">
               <ul className="flex flex-wrap gap-2" aria-label="Technologies utilisées">
@@ -150,6 +150,8 @@ function ProjectView({ project }: { project: Project }) {
                   <ExternalLink href={project.links.live} className="pill">
                     Voir le site <Arrow dir="ne" />
                   </ExternalLink>
+                ) : project.links.note ? (
+                  <p className="t-label max-w-[48ch] leading-relaxed text-mute-paper">{project.links.note}</p>
                 ) : (
                   <p className="t-label text-mute-paper">Démo en ligne : non disponible</p>
                 )}

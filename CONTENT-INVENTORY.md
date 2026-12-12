@@ -186,3 +186,15 @@ Le script `npm run images` en génère des versions AVIF + WebP responsives (480
 | `_legacy/documents/cv-trichet-nathan.pdf` | `_private/nathan-trichet-cv-2024.pdf` (local, ignoré par Git) | Non publié (données personnelles) |
 | `_legacy/images/profile.jpg` (avatar générique) | — | Non repris (placeholder sans contenu) |
 | `_legacy/css/*.css`, `_legacy/js/*.js` | — | Code remplacé par l'application React (`src/`) ; conservés dans `_legacy/` |
+
+## 15. Contenus ajoutés après la refonte
+
+Absents de l'ancien site, ajoutés à la demande de Nathan.
+
+| Info trouvée (source) | Où elle vit maintenant | Statut |
+| --- | --- | --- |
+| **B&R**, outil de migration de postes Windows : fonctionnalités, données migrées, garanties de fiabilité et de sécurité (dossier local `hermes`, briefing `audit/contexte_br.md`, notes de version `news.txt`) | `projects[0]` (`src/data/projects.ts`) → carte d'accueil + page `/projets/br` | Ajouté, rédigé à partir de ces documents |
+| Version 3.5, mention « Usage interne — Pôle Maintenance » (`version_info.txt`) ; noms successifs Hermes → Migralis → B&R (exécutables du dossier `Version/`) | `role`, `context`, section « Comment je l'ai construit » | Ajouté |
+| Pile technique : Python 3.13, PyQt6, PyInstaller (`requirements.txt`) ; ~26 000 lignes de Python (`BR.py`, `br/`, `ui/`), 58 scripts de test (`tests/`), 73 commits d'un seul auteur | `stack`, `team`, section « Comment je l'ai construit » | Ajouté (chiffres comptés dans le dépôt) |
+| Liens de téléchargement ou de code source | — | **Volontairement absents** : logiciel privé, non distribué. `links.note` affiche « Logiciel privé, à usage interne : ni code source ni téléchargement publics » |
+| Captures d'écran | `assets/originals/projects/br/` (cover + 01-03) | Réalisées depuis le code source de B&R sans lancer aucune opération, avec des **données fictives** (poste « POSTE-DEMO », utilisateur « alice »). Le format interne des noms de postes est masqué (« NOM-DU-POSTE ») ; les noms de dossiers métier internes ne figurent ni dans les textes ni dans les images |

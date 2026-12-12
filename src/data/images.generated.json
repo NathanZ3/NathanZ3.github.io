@@ -12,6 +12,45 @@
       "height": 1215
     }
   },
+  "projects/br/01": {
+    "width": 1180,
+    "height": 969,
+    "widths": [
+      480,
+      960,
+      1180
+    ],
+    "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAgCdASoUABAAPu1iqU2ppaQiMAgBMB2JaQAAeyAA/vBY56sBMkMAAAA="
+  },
+  "projects/br/02": {
+    "width": 1180,
+    "height": 969,
+    "widths": [
+      480,
+      960,
+      1180
+    ],
+    "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoUABAAPu1iqU2ppaOiMAgBMB2JaQAAifQAAP7wchzqHagIAAA="
+  },
+  "projects/br/03": {
+    "width": 640,
+    "height": 439,
+    "widths": [
+      480,
+      640
+    ],
+    "lqip": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoUAA4APu1mqk4ppaOiMAgBMB2JZwDLLC0HmoVgAP7wiq3U0XelJcazDYIsT7tllj7AAA=="
+  },
+  "projects/br/cover": {
+    "width": 1180,
+    "height": 969,
+    "widths": [
+      480,
+      960,
+      1180
+    ],
+    "lqip": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAgCdASoUABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/vBYbc6bi5AA"
+  },
   "projects/france-mobilier/01": {
     "width": 1434,
     "height": 610,
