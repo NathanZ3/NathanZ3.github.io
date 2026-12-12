@@ -108,7 +108,15 @@
     font-size: clamp(3.75rem, 13vw, 14rem);
   }
   .t-xl {
-    font-size: clamp(3rem, 8vw, 8.5rem);
+    --t-xl: clamp(3rem, 8vw, 8.5rem);
+    font-size: var(--t-xl);
+  }
+  /* Titre qui doit tenir dans sa colonne (parent en @container) : la taille .t-xl est réduite
+     si le mot le plus long dépasse. --fit = largeur approximative de ce mot, en em. */
+  @supports (width: 1cqi) {
+    .t-xl.t-fit {
+      font-size: min(var(--t-xl), calc(100cqi / var(--fit, 1)));
+    }
   }
   .t-lg {
     font-size: clamp(2.25rem, 4.8vw, 4.75rem);

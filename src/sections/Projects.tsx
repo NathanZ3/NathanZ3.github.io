@@ -1,10 +1,13 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { gsap } from '../lib/gsap'
 import { pad } from '../lib/env'
 import { Link } from '../lib/router'
 import { projectKinds, projects, type ProjectKind } from '../data/projects'
 import { DistortImage } from '../components/DistortImage'
 import { Arrow, SectionLabel } from '../components/ui'
+
+/** Largeur approximative (en em, police display condensée) du mot le plus long d'un titre : voir .t-fit. */
+const fitEm = (title: string) => (Math.max(...title.split(/\s+/).map((word) => word.length)) * 0.5).toFixed(2)
 
 const TONES = [
   'bg-paper text-ink [--focus:var(--color-ink)] [--pill-fill:var(--color-ink)] [--pill-text:var(--color-paper)]',
@@ -102,11 +105,15 @@ export function Projects() {
                           {projectKinds[project.kind].badge} · {project.year}
                         </span>
                       </div>
-                      <div className="md:mt-auto">
+                      <div className="@container md:mt-auto">
                         <p className="t-label">
                           {project.category} — {project.context}
                         </p>
-                        <h4 id={`card-${project.slug}`} className="t-display t-xl mt-4">
+                        <h4
+                          id={`card-${project.slug}`}
+                          className="t-display t-xl t-fit mt-4"
+                          style={{ '--fit': fitEm(project.title) } as CSSProperties}
+                        >
                           {project.title}
                         </h4>
                       </div>
